@@ -1,0 +1,677 @@
+<!DOCTYPE html><html dir="ltr" lang="zh-CN" class="overflow-y-scroll motion-safe:scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://royooooooo.github.io/posts/2025/05/07/%E6%B5%85%E8%B0%88genai/"><meta name="generator" content="Astro v7.4.12"><!-- Font --><style>@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/2213c1e7fbe06cc7.woff") format("woff"), url("/_astro/fonts/b87f789471b4c602.ttf") format("truetype");font-display:swap;font-weight:300;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/c487dbd9c215141e.woff") format("woff"), url("/_astro/fonts/bb0c016d60298234.ttf") format("truetype");font-display:swap;font-weight:400;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/0976c79a1e97c08d.woff") format("woff"), url("/_astro/fonts/b3e69a4f03324880.ttf") format("truetype");font-display:swap;font-weight:500;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/3c46d5a1dde2929d.woff") format("woff"), url("/_astro/fonts/0ff1dfaf1dff21d0.ttf") format("truetype");font-display:swap;font-weight:600;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/e9aa617e80052f4b.woff") format("woff"), url("/_astro/fonts/d9a5ad8b8018e5de.ttf") format("truetype");font-display:swap;font-weight:700;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/5056f1a50e5e7744.woff") format("woff"), url("/_astro/fonts/3e4dac0d0220e48a.ttf") format("truetype");font-display:swap;font-weight:300;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/e734307f8c328338.woff") format("woff"), url("/_astro/fonts/ba3036786bf88603.ttf") format("truetype");font-display:swap;font-weight:400;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/dfa89044152f7da4.woff") format("woff"), url("/_astro/fonts/39aec4e7fc7cc077.ttf") format("truetype");font-display:swap;font-weight:500;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/8bbd58b325585200.woff") format("woff"), url("/_astro/fonts/b33609507afd910d.ttf") format("truetype");font-display:swap;font-weight:600;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/035035a9ddbd14aa.woff") format("woff"), url("/_astro/fonts/50fcf54bf575f53f.ttf") format("truetype");font-display:swap;font-weight:700;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}:root{--font-google-sans-code:"Google Sans Code-1a30c214885cb404","Google Sans Code-1a30c214885cb404 fallback: Courier New",monospace;}</style><!-- Primary meta --><title>浅谈GenAI | 蝴蝶效应</title><meta name="title" content="浅谈GenAI | 蝴蝶效应"><meta name="description" content="环境感知 -> 自主思考 -> 作出反应 想象这样一个场景，假如你正在开车，绿灯通过一个十字路口的时候，一个小朋友突然闯红灯，跑上了马路，你如果再以当前速度行驶，那么接下来你可能就会撞到他。你下意识的会奋力踩下刹车，避免…"><meta name="author" content="Roy"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="蝴蝶效应"><meta property="og:title" content="浅谈GenAI | 蝴蝶效应"><meta property="og:description" content="环境感知 -> 自主思考 -> 作出反应 想象这样一个场景，假如你正在开车，绿灯通过一个十字路口的时候，一个小朋友突然闯红灯，跑上了马路，你如果再以当前速度行驶，那么接下来你可能就会撞到他。你下意识的会奋力踩下刹车，避免…"><meta property="og:url" content="https://royooooooo.github.io/posts/2025/05/07/%E6%B5%85%E8%B0%88genai/"><meta property="og:image" content="https://royooooooo.github.io/default-og.jpg"><!-- Twitter / X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://royooooooo.github.io/posts/2025/05/07/%E6%B5%85%E8%B0%88genai/"><meta property="twitter:title" content="浅谈GenAI | 蝴蝶效应"><meta property="twitter:description" content="环境感知 -> 自主思考 -> 作出反应 想象这样一个场景，假如你正在开车，绿灯通过一个十字路口的时候，一个小朋友突然闯红灯，跑上了马路，你如果再以当前速度行驶，那么接下来你可能就会撞到他。你下意识的会奋力踩下刹车，避免…"><meta property="twitter:image" content="https://royooooooo.github.io/default-og.jpg"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="蝴蝶效应" href="https://royooooooo.github.io/rss.xml"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) --><meta property="og:type" content="article"><meta property="article:published_time" content="2025-05-07T14:02:20.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"浅谈GenAI | 蝴蝶效应","datePublished":"2025-05-07T14:02:20.000Z","author":[{"@type":"Person","name":"Roy","url":"https://github.com/royooooooo"}]}</script><!--
+      Inline FOUC-prevention script: sets data-theme on <html> before
+      the browser paints. Runs synchronously, no defer/async.
+    --><script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const root = document.firstElementChild;
+        root?.setAttribute("data-theme", theme);
+        root?.classList.toggle("dark", theme === "dark");
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><link rel="stylesheet" href="/_astro/Footer.CssF28ko.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/index.CVT8B135.css"><style>[data-astro-transition-scope="astro-bztu2lml-1"] { view-transition-name: ai; }@layer astro { ::view-transition-old(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"><a id="skip-to-content" href="#main-content" class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4">跳到正文</a><header class="app-layout flex flex-col items-center justify-between sm:flex-row"><div class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"><a href="/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none">蝴蝶效应</a><nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"><button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-items" data-label-open="打开菜单" data-label-close="关闭菜单"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden" viewBox="0 0 24 24" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" viewBox="0 0 24 24" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 6h16M7 12h13M10 18h10" /></svg></button><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/posts/" class="active-nav">文章</a></li><li class="col-span-2"><a href="/tags/">标签</a></li><li class="col-span-2"><a href="/about/">关于</a></li><li class="col-span-2"><a href="/archives/" title="归档" aria-label="归档" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" /></svg><span class="sm:sr-only">归档</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/search/" title="搜索" aria-label="搜索" class="group inline-flex items-center gap-1 hover:text-accent focus-outline relative size-8"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" /></svg><span class="sr-only">搜索</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="切换主题" aria-label="auto" aria-live="polite"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M14.828 14.828a4 4 0 1 0-5.656-5.656 4 4 0 0 0 5.656 5.656M6.343 17.657l-1.414 1.414M6.343 6.343 4.929 4.929M17.657 6.343l1.414-1.414M17.657 17.657l1.414 1.414M4 12H2M12 4V2M20 12h2M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}function t(){let e=document.getElementById(`skip-to-content`);e&&e.addEventListener(`click`,e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();let t=document.getElementById(`main-content`);t&&(t.setAttribute(`tabindex`,`-1`),t.addEventListener(`blur`,()=>t.removeAttribute(`tabindex`),{once:!0}),t.focus(),t.scrollIntoView())})}e(),document.addEventListener(`astro:after-swap`,e),t(),document.addEventListener(`astro:after-swap`,t);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 6-6 6 6 6" /></svg><span>返回</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="app-layout" data-pagefind-body><h1 style="view-transition-name:p-2025-05-07-u006d45u008c08genai" class="text-accent inline-block text-2xl font-bold sm:text-3xl">浅谈GenAI</h1><div class="my-2 flex items-center gap-2"><div class="text-muted-foreground flex items-center gap-x-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 min-w-5.5" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time class="text-sm sm:text-base" datetime="2025-05-07T14:02:20.000Z">2025年5月7日</time></div><span aria-hidden="true" class="text-muted-foreground max-sm:hidden hidden">|</span></div><div class="post-body mt-8"><aside class="toc-side" data-pagefind-ignore><a href="#article" class="toc-skip">跳到目录</a><nav aria-labelledby="toc-side-label" data-toc-nav><h2 id="toc-side-label" class="toc-label">目录</h2><ol><li><a href="#人类的智能">人类的智能</a></li><li><a href="#人工智能ai是什么">人工智能（AI）是什么</a></li><li><a href="#机器学习">机器学习</a></li><li><a href="#深度学习">深度学习</a></li><li><a href="#genai">GenAI</a><ol><li><a href="#genai-与深度学习的关系">GenAI 与深度学习的关系</a></li><li><a href="#genai-的由来">GenAI 的由来</a></li><li><a href="#genai-的应用场景">GenAI 的应用场景</a></li><li><a href="#genai-热度高涨的原因">GenAI 热度高涨的原因</a></li></ol></li><li><a href="#prompt-的使用">Prompt 的使用</a><ol><li><a href="#prompt-的作用">Prompt 的作用</a></li><li><a href="#有效-prompt-的特征">有效 Prompt 的特征</a></li><li><a href="#prompt-工程技巧">Prompt 工程技巧</a></li></ol></li><li><a href="#总结">总结</a></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>回到顶部</button></nav></aside><script type="module">var e;function t(){e?.(),e=void 0;let t=Array.from(document.querySelectorAll(`[data-toc-nav] a[href^='#']`));if(!t.length)return;let n=[...new Set(t.map(e=>decodeURIComponent(e.hash.slice(1))))].map(e=>document.getElementById(e)).filter(e=>e!==null),r=null,i=0;function a(){i=0;let e=document.documentElement,a=e.scrollTop+innerHeight>=e.scrollHeight-2,o=null;for(let e of n){if(e.getBoundingClientRect().top>96)break;o=e}a&&(o=n[n.length-1]??o);let s=o?.id??null;if(s!==r){r=s;for(let e of t){let t=decodeURIComponent(e.hash.slice(1))===s;t?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`);let n=e.closest(`:is(.toc-side, .toc-popover) nav > ol`);if(t&&n&&n.scrollHeight>n.clientHeight){let t=e.offsetTop-n.clientHeight/2,r=matchMedia(`(prefers-reduced-motion: reduce)`).matches;n.scrollTo({top:t,behavior:r?`auto`:`smooth`})}}}}let o=()=>{i||=requestAnimationFrame(a)},s=document.querySelector(`.toc-side [data-back-to-top]`),c=()=>scrollTo(0,0);s?.addEventListener(`click`,c),addEventListener(`scroll`,o,{passive:!0}),addEventListener(`resize`,o),a(),e=()=>{s?.removeEventListener(`click`,c),removeEventListener(`scroll`,o),removeEventListener(`resize`,o),cancelAnimationFrame(i)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><article id="article" class="w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><h2 id="人类的智能">人类的智能</h2>
+<blockquote><p>环境感知 -> 自主思考 -> 作出反应</p></blockquote>
+<p>想象这样一个场景，假如你正在开车，绿灯通过一个十字路口的时候，一个小朋友突然闯红灯，跑上了马路，你如果再以当前速度行驶，那么接下来你可能就会撞到他。你下意识的会奋力踩下刹车，避免交通事故。
+首先你的眼睛（外部感知）看到了小男孩，你会在大脑中快速计算，如果不做任何操作，那么马上你就会撞上他，在你的潜意识里面，如果发生了严重的车祸会对你和他人造成可怕的后果（思考过程）。为了避免这个情况发生，你必须要马上踩刹车（作出判断）。并且由于这次遭遇让你感到后怕，你会提醒自己，在过红绿灯的时候要记得减速（自身优化）。人类的智能，体现在可以处理复杂问题，并且有学习与适应的能力。</p>
+<h2 id="人工智能ai是什么">人工智能（AI）是什么</h2>
+<p>AI （Artificial Intelligence 人工智能）是一个广泛的概念，是研究如何使用计算机或机器能够执行通常需要人类完成的任务的学科。这些任务包括学习、推理、解决问题、感知（视觉或听觉）和语言理解。AI 的目标是创建能够模拟、拓展或辅助人类的智能系统。  我们通常使用和接触的语音助手，图像识别，推荐系统，智能驾驶都属于狭义 AI，特指专注于特定任务，性能优于人类但局限性强。而最近大火的 ChatGPT，deepseek，grok，Google gemini 等，都属于生成式 AI(GenAI)，它也是 AI 的一种，可以基于海量训练数据，生成新的内容，例如文本、图像、音频和视频。</p>
+<h2 id="机器学习">机器学习</h2>
+<p>机器学习 是 AI 的一个子集，专注于通过数据让机器自动学习和改进，而无需显式编程。其中包含了三种学习方式，Supervised learning（监督学习），Unsupervised learning（无监督学习）以及 Semi-supervised Learning（半监督学习）。</p>
+<p><strong>监督学习（Supervised Learning）</strong><br>
+在监督学习中，训练数据是<strong>带有标签</strong>的。也就是说，每个输入样本都有一个对应的正确输出（标签）。算法通过学习输入和输出之间的关系，来对新的、未见过的数据进行预测。<br>
+<strong>目标</strong>：建立输入到输出的映射关系，用于预测，例如根据房屋面积和位置预测房价</p>
+<p><strong>无监督学习（Unsupervised Learning）</strong><br>
+在无监督学习中，训练数据是<strong>不带标签</strong>的。算法需要从数据中自行发现隐藏的模式、结构或关系。
+<strong>目标</strong>：探索数据的内在特性，而非直接预测输出，例如将客户数据分组，找出相似的消费模式。</p>
+<p><strong>半监督学习（Semi-supervised Learning）</strong>
+半监督学习结合了有标签数据和无标签数据进行训练。通常在有标签数据稀缺的情况下使用，通过利用大量无标签数据来提升模型的性能。
+<strong>目标</strong>：先用少量有标签数据训练模型，再用无标签数据进一步优化。</p>
+<h2 id="深度学习">深度学习</h2>
+<p>深度学习是机器学习的一个分支，通过人工神经网络的结构来让计算机学会从数据中发现隐藏模式，而不是通过代码告诉它怎么做。
+在神经网络中，网络结构通常是三层：</p>
+<ol>
+<li><strong>输入层</strong>：接收初始数据的层</li>
+<li><strong>隐藏层</strong>：位于输入层和输出层之间，负责处理和转换输入数据，以提取特征并进行复杂的计算</li>
+<li><strong>输出层</strong>：生成最终结果的层</li>
+</ol>
+<p>我们通常说神经网络的深度，是指隐藏层的数量，例如第一层可以识别图片边缘，第二层通过边缘组合轮廓，更深的层通过轮廓识别是什么物体。
+深度学习通过多层神经网络让计算机能够自己从数据中学习模式，特别是在图片识别，语音识别，自然语言处理方面很有用。</p>
+<h2 id="genai">GenAI</h2>
+<p>生成式人工智能（Generative AI）是深度学习技术发展的最新成果，主要通过大语言模型（LLM）和多模态模型来创造新内容。</p>
+<h3 id="genai-与深度学习的关系">GenAI 与深度学习的关系</h3>
+<ul>
+<li>基于深度神经网络架构（如Transformer）</li>
+<li>依赖海量数据和算力进行预训练</li>
+<li>通过自监督学习捕捉数据内在模式</li>
+</ul>
+<h3 id="genai-的由来">GenAI 的由来</h3>
+<ol>
+<li>2017年Transformer架构的提出</li>
+<li>2020年GPT-3展现强大生成能力</li>
+<li>扩散模型在图像生成领域的突破</li>
+<li>多模态技术的融合发展</li>
+</ol>
+<h3 id="genai-的应用场景">GenAI 的应用场景</h3>
+<ul>
+<li>文本生成：代码自动补全（GitHub Copilot）、文档创作</li>
+<li>图像生成：DALL·E 3、Midjourney等工具</li>
+<li>音频/视频合成：语音克隆、数字人播报</li>
+<li>跨模态交互：图文互转、多轮对话系统</li>
+</ul>
+<h3 id="genai-热度高涨的原因">GenAI 热度高涨的原因</h3>
+<ol>
+<li>技术突破带来生产力革命</li>
+<li>交互方式更贴近人类自然习惯</li>
+<li>降低专业领域应用门槛</li>
+<li>创造新的商业模式和就业机会</li>
+</ol>
+<h2 id="prompt-的使用">Prompt 的使用</h2>
+<h3 id="prompt-的作用">Prompt 的作用</h3>
+<ul>
+<li>建立人机交互的语义桥梁，将自然语言转化为机器可理解的指令</li>
+<li>控制生成内容的风格、格式和领域特征（如代码/文案/报告）</li>
+<li>激活大模型的特定能力模块（如数学推理/创意写作）</li>
+</ul>
+<h3 id="有效-prompt-的特征">有效 Prompt 的特征</h3>
+<ol>
+<li><strong>明确具体</strong>：
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#637777;--shiki-dark-font-style:italic"># 模糊Prompt ✗ </span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">写一个排序函数</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#637777;--shiki-dark-font-style:italic"># 明确Prompt ✓</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">用Python实现快速排序算法，要求：</span></span>
+<span class="line"><span style="--shiki-light:#1976D2;--shiki-dark:#F78C6C">1</span><span style="--shiki-light:#212121;--shiki-dark:#D6DEEB">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB"> 函数名为quick_sort</span></span>
+<span class="line"><span style="--shiki-light:#1976D2;--shiki-dark:#F78C6C">2</span><span style="--shiki-light:#212121;--shiki-dark:#D6DEEB">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB"> 输入为整数列表</span></span>
+<span class="line"><span style="--shiki-light:#1976D2;--shiki-dark:#F78C6C">3</span><span style="--shiki-light:#212121;--shiki-dark:#D6DEEB">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB"> 返回排序后的新列表</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span></code></pre>
+</li>
+<li><strong>结构化表达</strong>：
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>角色：资深Java开发工程师</span></span>
+<span class="line"><span>任务：编写Spring Boot登录接口</span></span>
+<span class="line"><span>要求：</span></span>
+<span class="line"><span>- 使用JWT认证</span></span>
+<span class="line"><span>- 包含参数校验</span></span>
+<span class="line"><span>- 返回标准JSON格式</span></span></code></pre>
+</li>
+<li><strong>示例驱动</strong>（One-shot）：
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>输入：删除数组重复元素</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>示例：</span></span>
+<span class="line"><span>输入：[1,2,2,3] → 输出：[1,2,3]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>请用TypeScript实现相同功能的函数</span></span></code></pre>
+</li>
+</ol>
+<h3 id="prompt-工程技巧">Prompt 工程技巧</h3>
+<h4 id="1-角色设定">1. 角色设定</h4>
+<p><strong>医疗案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "解释糖尿病" </span></span>
+<span class="line"><span>问题: 过于宽泛，无专业定位 </span></span>
+<span class="line"><span>优化后: "作为内分泌科主任医师，向患者解释2型糖尿病的发病机制，要求：1) 使用通俗语言 2) 分点说明3个主要病因 3) 给出2项日常管理建议" 预期效果: 专业且易懂的医患沟通内容</span></span></code></pre>
+<p><strong>编程案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "写Python代码" </span></span>
+<span class="line"><span>问题: 无具体需求说明 </span></span>
+<span class="line"><span>优化后: "作为Python高级工程师，编写一个多线程爬虫程序，要求：1) 使用requests库 2) 处理HTTP异常 3) 实现自动重试机制 4) 输出为CSV格式" 预期效果: 可直接运行的完整爬虫脚本 </span></span></code></pre>
+<h4 id="2-链式思考">2. 链式思考</h4>
+<p><strong>数学案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "计算投资回报" </span></span>
+<span class="line"><span>问题: 缺少计算逻辑 </span></span>
+<span class="line"><span>优化后: "分步计算5年期年化收益率：1) 给出公式 2) 说明参数含义 3) 以本金10万、年利率5%为例 4) 比较单利/复利差异" 预期效果: 包含计算过程的完整说明</span></span></code></pre>
+<p><strong>商业案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "分析市场趋势" </span></span>
+<span class="line"><span>问题: 无分析框架 </span></span>
+<span class="line"><span>优化后: "用SWOT分析法评估新能源汽车市场：1) 优势(3点) 2) 劣势(2点) 3) 机会(2点) 4) 威胁(2点) 5) 结论" 预期效果: 结构化市场分析报告 </span></span></code></pre>
+<h4 id="3-错误修正">3. 错误修正</h4>
+<p><strong>技术文档案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "写API文档" </span></span>
+<span class="line"><span>问题: 无规范要求 </span></span>
+<span class="line"><span>优化后: "编写RESTful API文档，包含：1) 请求方法 2) 参数说明 3) 响应格式 4) 错误代码 5) 示例请求/响应" 预期效果: 符合OpenAPI规范的文档</span></span></code></pre>
+<p><strong>生活场景案例</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>原Prompt: "推荐旅游地点" </span></span>
+<span class="line"><span>问题: 无个性化信息 </span></span>
+<span class="line"><span>优化后: "为上海家庭推荐3日亲子游方案，要求：1) 包含2个博物馆 2) 1个自然景点 3) 餐饮建议 4) 交通路线" 预期效果: 定制化旅行攻略</span></span></code></pre>
+<h2 id="总结">总结</h2>
+<p>本文简单介绍了人工智能（AI）及其子分支，包括机器学习和深度学习，并重点探讨了新近崛起的生成式人工智能（GenAI）。人工智能（AI）旨在创建能够模拟、拓展或辅助人类智能的系统，而机器学习使机器能够通过数据学习并改进。深度学习通过多层神经网络从大数据中学习隐藏模式，尤其擅长于图像识别、语音识别和自然语言处理。生成式人工智能（GenAI）是深度学习技术的最新成果，通过大语言模型及多模态模型创造新内容，例如文本生成、图像生成以及音频/视频合成。</p>
+<p>GenAI的应用场景丰富多元，涵盖代码自动补全、文档创作、图像生成工具如DALL·E 3和Midjourney、语音克隆、数字人播报以及多轮对话系统等。其热度高涨的原因是技术突破带来了生产力革命，使得交互方式更贴近人类自然习惯，并降低了专业领域应用门槛。Prompt在GenAI中的作用尤为重要，它作为人机交互的语义桥梁，通过角色设定、链式思考、格式约束和知识隔离等技巧，可以有效地控制和激活模型的特定能力。</p>
+<p>生成式人工智能（GenAI）代表了当前人工智能研究和应用的前沿方向，预示着一个新的技术革命已经在悄无声息地冲击各行各业，并蕴含着无限的潜力和机遇。在未来，GenAI有望在以下几个方面继续发展：</p>
+<ol>
+<li>
+<p><strong>更高级的多模态交互</strong>：随着多模态模型的不断进步，GenAI将不仅在单一文本、图像或音频等领域独立生成内容，还可以整合多种数据类型，实现更复杂的多模态交互。例如，通过融合视觉、听觉甚至触觉等感知信息，生成更丰富、更具沉浸感的内容。</p>
+</li>
+<li>
+<p><strong>个性化与定制化内容生成</strong>：GenAI将进一步提升对个体用户偏好和需求的理解能力，生成更为个性化和定制化的内容。无论是在教育、娱乐、广告还是客户服务等领域，都能提供高度个性化的体验。</p>
+</li>
+<li>
+<p><strong>跨学科融合与应用拓展</strong>：GenAI的应用将逐渐渗透到更多行业和领域，推动跨学科交叉融合。例如，在医疗领域，GenAI可以辅助医学诊断和药物发现；在金融领域，可以用于风险管理、投资分析和市场预测等。</p>
+</li>
+<li>
+<p><strong>更强大的自主学习与迭代能力</strong>：随着算法的不断优化，未来的GenAI模型将具备更强大的自主学习和自我迭代能力，能够在较少人工干预的情况下不断优化生成结果，并且能从用户反馈中学习并自我进化。</p>
+</li>
+<li>
+<p><strong>伦理与安全性增强</strong>：考虑到生成内容可能带来的伦理安全问题，如虚假信息生成或隐私泄露等，未来在发展GenAI技术的同时，将更加强调伦理规范和技术安全性的提升。例如，通过引入更严格的生成内容审核机制，或者开发出能主动识别并避免生成有害信息的算法。</p>
+</li>
+<li>
+<p><strong>绿色计算与能效优化</strong>：由于GenAI模型的训练通常需要巨大的计算资源和能源消耗，未来的研究将致力于提升模型训练和推理的效率，并寻找更为环保和节能的计算解决方案，如硬件加速、分布式计算优化等。</p>
+</li>
+<li>
+<p><strong>人机协作的新范式</strong>：GenAI将使人类与机器的协作更加紧密和自然。人类将能够通过与GenAI的对话和交互，更高效地完成任务并激发创新灵感，而GenAI将成为人类在各个领域中强有力的助手。</p>
+</li>
+</ol>
+<p>总体而言，生成式人工智能（GenAI）在未来的发展将进一步深化其在各行业的应用，推动更多创新和生产力提升，同时在社会伦理、安全性、能效优化和人机协作等方面也将不断进步和完善。</p></article></div><hr class="my-8 border-dashed"><div id="post-fab" class="post-fab" data-pagefind-ignore><button type="button" class="post-fab-btn" aria-label="目录" popovertarget="toc-popover" data-has-toc><span class="post-fab-progress" aria-hidden="true"></span><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-toc size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 6h11M12 12h8M15 18h5M5 6v.01M8 12v.01M11 18v.01" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-close size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-top size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg></button></div><div id="toc-popover" class="toc-popover" popover data-pagefind-ignore><nav aria-labelledby="toc-popover-label" data-toc-nav><h2 id="toc-popover-label" class="toc-label">目录</h2><ol><li><a href="#人类的智能">人类的智能</a></li><li><a href="#人工智能ai是什么">人工智能（AI）是什么</a></li><li><a href="#机器学习">机器学习</a></li><li><a href="#深度学习">深度学习</a></li><li><a href="#genai">GenAI</a><ol><li><a href="#genai-与深度学习的关系">GenAI 与深度学习的关系</a></li><li><a href="#genai-的由来">GenAI 的由来</a></li><li><a href="#genai-的应用场景">GenAI 的应用场景</a></li><li><a href="#genai-热度高涨的原因">GenAI 热度高涨的原因</a></li></ol></li><li><a href="#prompt-的使用">Prompt 的使用</a><ol><li><a href="#prompt-的作用">Prompt 的作用</a></li><li><a href="#有效-prompt-的特征">有效 Prompt 的特征</a></li><li><a href="#prompt-工程技巧">Prompt 工程技巧</a></li></ol></li><li><a href="#总结">总结</a></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>回到顶部</button></nav></div><script type="module">var e;function t(){e?.(),e=void 0;let t=document.documentElement,n=document.getElementById(`post-fab`),r=n?.querySelector(`button`),i=n?.querySelector(`.post-fab-progress`),a=document.getElementById(`toc-popover`),o=document.querySelector(`.toc-side > nav`);if(!n||!r||!i)return;let s=()=>{t.scrollTop=0,document.body.scrollTop=0},c=r.hasAttribute(`data-has-toc`),l=()=>{c||s()},u=()=>{a?.hidePopover&&a.matches(`:popover-open`)&&a.hidePopover()},d=e=>{let t=e.target;t.closest(`.toc-popover [data-back-to-top]`)?(s(),u()):t.closest(`.toc-popover a`)&&u()},f=e=>{let t=a?.querySelector(`nav > ol`);if(e.newState!==`open`||!t)return;let n=t.querySelector(`[aria-current]`);n&&t.scrollHeight>t.clientHeight&&(t.scrollTop=n.offsetTop-t.clientHeight/2)},p=null,m=0;function h(){m=0,n.toggleAttribute(`data-side-toc-hidden`,o?.offsetWidth===0),n.offsetWidth===0&&u();let e=t.scrollHeight-t.clientHeight,r=e>0?t.scrollTop/e:0;i.style.setProperty(`--progress`,`${r*100}%`);let a=c||r>.3;a!==p&&(n.toggleAttribute(`data-visible`,a),p=a)}let g=()=>{m||=requestAnimationFrame(h)};r.addEventListener(`click`,l),document.addEventListener(`click`,d),a?.addEventListener(`toggle`,f),addEventListener(`scroll`,g,{passive:!0}),addEventListener(`resize`,g),h(),e=()=>{r.removeEventListener(`click`,l),document.removeEventListener(`click`,d),a?.removeEventListener(`toggle`,f),removeEventListener(`scroll`,g),removeEventListener(`resize`,g),cancelAnimationFrame(m)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8"><div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0"><div><ul class="flex flex-wrap gap-4"><li><a data-astro-transition-scope="astro-bztu2lml-1" href="/tags/ai/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>AI</a></li></ul></div></div></div><div data-pagefind-ignore></div><hr class="my-8 border-dashed"><div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/posts/2024/02/21/obsidian开箱即用库/" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M5 12l6 6M5 12l6-6" /></svg><div><span>上一篇</span><div class="text-accent/85 text-sm">Obsidian开箱即用库</div></div></a></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex flex-wrap items-center gap-1"><a href="https://github.com/royooooooo" title="蝴蝶效应 on Github" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span class="sr-only">蝴蝶效应 on Github</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>版权所有 &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>保留所有权利。</span></div></div></footer><script type="module">var e=`theme`,t=`light`,n=`dark`;function r(){return localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t)}var i=window.__theme?.value??r();function a(){localStorage.setItem(e,i),o()}function o(){let e=document.firstElementChild;e?.setAttribute(`data-theme`,i),e?.classList.toggle(`dark`,i===n),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,i);let t=window.getComputedStyle(document.body).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}function s(){o(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{i=i===t?n:t,a()})}s(),document.addEventListener(`astro:after-swap`,s),document.addEventListener(`astro:before-swap`,e=>{let t=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);t&&e.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{i=e?n:t,a()});</script></body></html><script data-astro-rerun>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className =
+      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
+    );
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className =
+        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  function attachCopyButtons() {
+    const copyButtonLabel = "Copy";
+    const codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset =
+        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
+
+      const topClass = hasFileNameOffset
+        ? "top-(--file-name-offset)"
+        : "-top-3";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector("code");
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? "");
+
+      button.innerText = "Copied";
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  /** Accessible image lightbox for article images. */
+  function initLightbox() {
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let overlay = null;
+    let lastFocused = null;
+    let removeDragListeners = null;
+
+    // Defer attribute mutations so they don't push the LCP timestamp.
+    // Event listeners below use delegation and don't need the attributes to exist yet.
+    requestAnimationFrame(() => {
+      const images = Array.from(article.querySelectorAll("img"));
+      for (const image of images) {
+        if (image.closest("a")) continue;
+        image.setAttribute("role", "button");
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("aria-haspopup", "dialog");
+        image.setAttribute(
+          "aria-label",
+          image.alt ? `Zoom image: ${image.alt}` : "Zoom image"
+        );
+      }
+    });
+
+    function open(src, alt, trigger) {
+      if (overlay) return;
+      lastFocused = trigger ?? document.activeElement;
+
+      overlay = document.createElement("div");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        alt ? `Image preview: ${alt}` : "Image preview"
+      );
+      overlay.className =
+        "fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", "Close image preview");
+      closeButton.className =
+        "absolute end-4 top-4 z-1 flex size-11 items-center justify-center rounded bg-black/50 text-3xl leading-none text-white";
+      closeButton.innerHTML = "&#10005;";
+      closeButton.addEventListener("click", close);
+
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "";
+      image.className =
+        "max-h-[90dvh] max-w-[90dvw] cursor-default object-contain transition-transform duration-100 ease-out motion-reduce:transition-none data-[zoom=drag]:cursor-grabbing data-[zoom=drag]:transition-none data-[zoom=in]:cursor-grab";
+
+      overlay.append(closeButton, image);
+      overlay.addEventListener("click", e => {
+        if (e.target === overlay && currentScale <= 1) close();
+      });
+
+      let currentScale = 1;
+      let translateX = 0;
+      let translateY = 0;
+      let initialDist = 0;
+      let initialScale = 1;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panStartTranslateX = 0;
+      let panStartTranslateY = 0;
+      let lastTapTime = 0;
+
+      function applyTransform() {
+        image.style.transform = `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`;
+        // A backdrop click only closes at fit size, so drop the zoom-out cursor while zoomed.
+        overlay?.classList.toggle("cursor-zoom-out", currentScale <= 1);
+      }
+
+      function resetTransform() {
+        currentScale = 1;
+        translateX = 0;
+        translateY = 0;
+        image.style.transform = "";
+        image.removeAttribute("data-zoom");
+        overlay?.classList.add("cursor-zoom-out");
+      }
+
+      // Keep the zoomed image from being panned past its edges.
+      function clampTranslate() {
+        if (!overlay) return;
+        const maxX = Math.max(
+          0,
+          (image.clientWidth - overlay.clientWidth / currentScale) / 2
+        );
+        const maxY = Math.max(
+          0,
+          (image.clientHeight - overlay.clientHeight / currentScale) / 2
+        );
+        translateX = Math.min(maxX, Math.max(-maxX, translateX));
+        translateY = Math.min(maxY, Math.max(-maxY, translateY));
+      }
+
+      overlay.addEventListener(
+        "touchstart",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            image.setAttribute("data-zoom", "drag");
+            initialDist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            initialScale = currentScale;
+          } else if (t.length === 1) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+              e.preventDefault();
+              if (currentScale > 1) {
+                resetTransform();
+              } else {
+                currentScale = 2;
+                translateX = 0;
+                translateY = 0;
+                applyTransform();
+                image.setAttribute("data-zoom", "in");
+              }
+              lastTapTime = 0;
+              panStartX = t[0].clientX;
+              panStartY = t[0].clientY;
+              panStartTranslateX = translateX;
+              panStartTranslateY = translateY;
+            } else {
+              lastTapTime = now;
+              if (currentScale > 1) {
+                image.setAttribute("data-zoom", "drag");
+                panStartX = t[0].clientX;
+                panStartY = t[0].clientY;
+                panStartTranslateX = translateX;
+                panStartTranslateY = translateY;
+              }
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener(
+        "touchmove",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            e.preventDefault();
+            const dist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            const oldScale = currentScale;
+            currentScale = Math.min(
+              4,
+              Math.max(1, initialScale * (dist / initialDist))
+            );
+
+            // Zoom to the geometric center of the two fingers
+            const midX = (t[0].clientX + t[1].clientX) / 2;
+            const midY = (t[0].clientY + t[1].clientY) / 2;
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (midX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (midY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          } else if (t.length === 1) {
+            if (currentScale > 1) {
+              e.preventDefault();
+              image.setAttribute("data-zoom", "drag");
+              translateX =
+                panStartTranslateX + (t[0].clientX - panStartX) / currentScale;
+              translateY =
+                panStartTranslateY + (t[0].clientY - panStartY) / currentScale;
+              clampTranslate();
+              applyTransform();
+            } else {
+              e.preventDefault();
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener("touchend", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener("touchcancel", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener(
+        "wheel",
+        e => {
+          e.preventDefault();
+          const oldScale = currentScale;
+          const delta = -e.deltaY * 0.001;
+          currentScale = Math.min(4, Math.max(1, currentScale * (1 + delta)));
+
+          if (currentScale <= 1.05) {
+            resetTransform();
+          } else {
+            image.setAttribute("data-zoom", "in");
+            // Zoom to cursor: adjust translate so the point under cursor stays fixed
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (e.clientX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (e.clientY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      let isMouseDown = false;
+      let mouseStartX = 0;
+      let mouseStartY = 0;
+
+      overlay.addEventListener("mousedown", e => {
+        if (e.button !== 0 || currentScale <= 1) return;
+        if (e.target.closest("button")) return;
+        isMouseDown = true;
+        mouseStartX = e.clientX;
+        mouseStartY = e.clientY;
+        panStartTranslateX = translateX;
+        panStartTranslateY = translateY;
+        image.setAttribute("data-zoom", "drag");
+        e.preventDefault();
+      });
+
+      function onMouseMove(e) {
+        if (!isMouseDown || !overlay) return;
+        translateX =
+          panStartTranslateX + (e.clientX - mouseStartX) / currentScale;
+        translateY =
+          panStartTranslateY + (e.clientY - mouseStartY) / currentScale;
+        clampTranslate();
+        applyTransform();
+      }
+
+      function onMouseUp() {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        if (currentScale > 1) {
+          image.setAttribute("data-zoom", "in");
+        } else {
+          image.removeAttribute("data-zoom");
+        }
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      removeDragListeners = () => {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      };
+
+      document.body.appendChild(overlay);
+      document.documentElement.style.overflow = "hidden";
+      document.addEventListener("keydown", onKeyDown);
+      window.__closeLightbox = close;
+
+      requestAnimationFrame(() => overlay?.classList.add("opacity-100"));
+      closeButton.focus();
+    }
+
+    function close() {
+      if (!overlay) return;
+      const el = overlay;
+      overlay = null;
+      el.classList.add("pointer-events-none");
+      window.__closeLightbox = null;
+
+      document.removeEventListener("keydown", onKeyDown);
+      removeDragListeners?.();
+      removeDragListeners = null;
+      document.documentElement.style.overflow = "";
+      lastFocused?.focus();
+      lastFocused = null;
+
+      if (prefersReducedMotion()) {
+        el.remove();
+        return;
+      }
+      const remove = () => el.remove();
+      el.addEventListener("transitionend", remove, { once: true });
+      setTimeout(remove, 250); // fallback in case transitionend never fires
+      el.classList.remove("opacity-100");
+    }
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        close();
+      } else if (e.key === "Tab") {
+        trapFocus(e);
+      }
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(e) {
+      if (!overlay) return;
+      const focusables = overlay.querySelectorAll(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    function triggerFromEvent(e) {
+      const image = e.target.closest("img");
+      if (!image || !article.contains(image) || image.closest("a")) return null;
+      return image;
+    }
+
+    function activate(image) {
+      open(image.currentSrc || image.src, image.alt, image);
+    }
+
+    article.addEventListener("click", e => {
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+
+    article.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+  }
+  initLightbox();
+
+  if (!window.__lightboxSwapBound) {
+    window.__lightboxSwapBound = true;
+    document.addEventListener("astro:before-swap", () =>
+      window.__closeLightbox?.()
+    );
+  }
+
+  document.addEventListener("astro:after-swap", () =>
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  );
+</script>

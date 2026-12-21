@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://royooooooo.github.io/sitemap-index.xml
