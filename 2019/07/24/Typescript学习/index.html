@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 7.1.1">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
@@ -14,10 +15,10 @@
 
 
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.23.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism-vs","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="TypeScript概要 编译期行为 不改变运行时行为 不会引入额外的开销 契约高于实现">
 <meta property="og:type" content="article">
@@ -50,7 +51,6 @@
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
@@ -77,9 +77,7 @@
   <main class="main">
     <div class="column">
       <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏" role="button">
-    </div>
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
   </div>
 
   <div class="site-meta">
@@ -91,14 +89,17 @@
     </a>
   </div>
 
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="搜索" role="button">
-    </div>
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
   </div>
 </div>
 
 
 
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
 
 
 
@@ -152,6 +153,11 @@
       </div>
   </nav>
 </div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/royooooooo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;royooooooo" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
 
         </div>
       </div>
@@ -235,9 +241,112 @@
 <li>编译期行为</li>
 <li>不改变运行时行为</li>
 <li>不会引入额外的开销</li>
-<li>契约高于实现<span id="more"></span></li>
+<li>契约高于实现</li>
 </ul>
-<h4 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h4><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br></pre></td><td class="code"><pre><span class="line">type A = &#123;</span><br><span class="line">    <span class="attr">a</span>: string;</span><br><span class="line">    <span class="attr">b</span>: number;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">type B = &#123;</span><br><span class="line">    <span class="attr">c</span>: string;</span><br><span class="line">    <span class="attr">d</span>: number;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">type C = A | B;</span><br><span class="line"></span><br><span class="line">type D = A &amp; B;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">testD</span>: C = &#123; <span class="attr">a</span>: <span class="string">&quot;test&quot;</span>, <span class="attr">b</span>: <span class="number">2</span> &#125;;</span><br><span class="line"></span><br><span class="line">type <span class="title class_">Tuple</span> = [number, string];</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">array</span>: <span class="title class_">Tuple</span> = [<span class="number">1</span>, <span class="string">&quot;2&quot;</span>];</span><br><span class="line"></span><br><span class="line">type <span class="title class_">Site</span> = <span class="string">&quot;samll&quot;</span> | <span class="string">&quot;default&quot;</span> | <span class="string">&quot;big&quot;</span>; <span class="comment">// Set</span></span><br><span class="line"></span><br><span class="line">type <span class="title class_">MapB</span> = &#123;</span><br><span class="line">    <span class="attr">small</span>: string;</span><br><span class="line">    <span class="attr">default</span>: number;</span><br><span class="line">    <span class="attr">big</span>: string;</span><br><span class="line">&#125;; <span class="comment">// Map</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// type map2Set = keyof MapB; // =&gt; small | default | big</span></span><br><span class="line">type map2Set = <span class="title class_">MapB</span>[keyof <span class="title class_">MapB</span>]; <span class="comment">// =&gt; string | number | string</span></span><br><span class="line"></span><br><span class="line">type set2Map = &#123;</span><br><span class="line">    [key <span class="keyword">in</span> <span class="title class_">Site</span>]: string;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// =&gt; type set2Map = &#123;</span></span><br><span class="line"><span class="comment">//     small: string,</span></span><br><span class="line"><span class="comment">//     default: string,</span></span><br><span class="line"><span class="comment">//     big: string</span></span><br><span class="line"><span class="comment">// &#125;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// map取索引值</span></span><br><span class="line">type <span class="title class_">MapTest</span> = &#123;</span><br><span class="line">    <span class="attr">test</span>: number;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">type valueOfIndex = <span class="title class_">MapTest</span>[<span class="string">&quot;test&quot;</span>]; <span class="comment">// =&gt; number</span></span><br><span class="line"></span><br><span class="line">type <span class="title class_">Person</span> = &#123;</span><br><span class="line">    readonly <span class="attr">name</span>: string;</span><br><span class="line">    age?: number;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">person</span>: <span class="title class_">Person</span> = &#123;</span><br><span class="line">    <span class="attr">name</span>: <span class="string">&quot;John&quot;</span></span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// person.name = &quot;test&quot;; // =&gt; get the error</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//同态变换</span></span><br><span class="line">type <span class="title class_">PartialTest</span> = <span class="title class_">Partial</span>&lt;<span class="title class_">Person</span>&gt;; <span class="comment">//</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//set生成同类型的map(只能生成同类型)</span></span><br><span class="line">type <span class="title class_">SizeSet</span> = <span class="string">&quot;small&quot;</span> | <span class="string">&quot;default&quot;</span> | <span class="string">&quot;big&quot;</span>;</span><br><span class="line"></span><br><span class="line">type <span class="title class_">SizeMap</span> = <span class="title class_">Record</span>&lt;<span class="title class_">SizeSet</span>, number&gt;;</span><br><span class="line"><span class="comment">// type SizeMap = &#123;</span></span><br><span class="line"><span class="comment">//     small: number,</span></span><br><span class="line"><span class="comment">//     default: number,</span></span><br><span class="line"><span class="comment">//     big: number</span></span><br><span class="line"><span class="comment">// &#125;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//类型递归</span></span><br><span class="line">type <span class="title class_">DeepReadOnly</span>&lt;T&gt; = &#123;</span><br><span class="line">    readonly [P <span class="keyword">in</span> keyof T]: <span class="title class_">DeepReadOnly</span>&lt;T[P]&gt;;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">//readonly [P in keyof T]: [DeepReadOnly&lt;T[P]&gt;]</span></span><br><span class="line">type <span class="title class_">TestObject</span> = &#123;</span><br><span class="line">    <span class="attr">a</span>: &#123;</span><br><span class="line">        <span class="attr">b</span>: &#123;</span><br><span class="line">            <span class="attr">c</span>: number;</span><br><span class="line">        &#125;;</span><br><span class="line">    &#125;;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">type <span class="title class_">DeepTypeMap</span> = <span class="title class_">DeepReadOnly</span>&lt;<span class="title class_">TestObject</span>&gt;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">obj</span>: <span class="title class_">DeepTypeMap</span> = &#123; <span class="attr">a</span>: &#123; <span class="attr">b</span>: &#123; <span class="attr">c</span>: <span class="number">2</span> &#125; &#125; &#125;;</span><br><span class="line"><span class="comment">// obj.a.b.c = 2; will get type error</span></span><br><span class="line"></span><br><span class="line">interface <span class="title class_">SomeProps</span> &#123;</span><br><span class="line">    <span class="attr">a</span>: string;</span><br><span class="line">    <span class="attr">b</span>: number;</span><br><span class="line">    <span class="attr">c</span>: <span class="function">(<span class="params">e: MouseEvent</span>) =&gt;</span> <span class="keyword">void</span>;</span><br><span class="line">    <span class="attr">d</span>: <span class="function">(<span class="params">e: TouchEvent</span>) =&gt;</span> <span class="keyword">void</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 如何得到 &#x27;c&#x27; | &#x27;d&#x27; ？</span></span><br><span class="line"></span><br><span class="line">type <span class="title class_">GetFixedParams</span>&lt;T, C&gt; = &#123;</span><br><span class="line">    [P <span class="keyword">in</span> keyof T]: T[P] <span class="keyword">extends</span> C ? P : never;</span><br><span class="line">&#125;[keyof T];</span><br><span class="line"></span><br><span class="line">type <span class="title class_">TestObj</span> = <span class="title class_">GetFixedParams</span>&lt;<span class="title class_">SomeProps</span>, <span class="title class_">Function</span>&gt; <span class="comment">// &quot;c&quot; | &quot;d&quot;</span></span><br></pre></td></tr></table></figure>
+<span id="more"></span>
+
+<h4 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h4><pre class="line-numbers language-javascript" data-language="javascript"><code class="language-javascript">type <span class="token constant">A</span> <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">a</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+    <span class="token literal-property property">b</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+type <span class="token constant">B</span> <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">c</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+    <span class="token literal-property property">d</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+type <span class="token constant">C</span> <span class="token operator">=</span> <span class="token constant">A</span> <span class="token operator">|</span> <span class="token constant">B</span><span class="token punctuation">;</span>
+
+type <span class="token constant">D</span> <span class="token operator">=</span> <span class="token constant">A</span> <span class="token operator">&amp;</span> <span class="token constant">B</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token literal-property property">testD</span><span class="token operator">:</span> <span class="token constant">C</span> <span class="token operator">=</span> <span class="token punctuation">&#123;</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token string">"test"</span><span class="token punctuation">,</span> <span class="token literal-property property">b</span><span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+type Tuple <span class="token operator">=</span> <span class="token punctuation">[</span>number<span class="token punctuation">,</span> string<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token literal-property property">array</span><span class="token operator">:</span> Tuple <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"2"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+type Site <span class="token operator">=</span> <span class="token string">"samll"</span> <span class="token operator">|</span> <span class="token string">"default"</span> <span class="token operator">|</span> <span class="token string">"big"</span><span class="token punctuation">;</span> <span class="token comment">// Set</span>
+
+type MapB <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">small</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+    <span class="token keyword">default</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+    <span class="token literal-property property">big</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span> <span class="token comment">// Map</span>
+
+<span class="token comment">// type map2Set = keyof MapB; // => small | default | big</span>
+type map2Set <span class="token operator">=</span> MapB<span class="token punctuation">[</span>keyof MapB<span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token comment">// => string | number | string</span>
+
+type set2Map <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token punctuation">[</span>key <span class="token keyword">in</span> Site<span class="token punctuation">]</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+<span class="token comment">// => type set2Map = &#123;</span>
+<span class="token comment">//     small: string,</span>
+<span class="token comment">//     default: string,</span>
+<span class="token comment">//     big: string</span>
+<span class="token comment">// &#125;</span>
+
+<span class="token comment">// map取索引值</span>
+type MapTest <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">test</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+type valueOfIndex <span class="token operator">=</span> MapTest<span class="token punctuation">[</span><span class="token string">"test"</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token comment">// => number</span>
+
+type Person <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    readonly name<span class="token operator">:</span> string<span class="token punctuation">;</span>
+    age<span class="token operator">?</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token literal-property property">person</span><span class="token operator">:</span> Person <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"John"</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+<span class="token comment">// person.name = "test"; // => get the error</span>
+
+<span class="token comment">//同态变换</span>
+type PartialTest <span class="token operator">=</span> Partial<span class="token operator">&lt;</span>Person<span class="token operator">></span><span class="token punctuation">;</span> <span class="token comment">//</span>
+
+<span class="token comment">//set生成同类型的map(只能生成同类型)</span>
+type SizeSet <span class="token operator">=</span> <span class="token string">"small"</span> <span class="token operator">|</span> <span class="token string">"default"</span> <span class="token operator">|</span> <span class="token string">"big"</span><span class="token punctuation">;</span>
+
+type SizeMap <span class="token operator">=</span> Record<span class="token operator">&lt;</span>SizeSet<span class="token punctuation">,</span> number<span class="token operator">></span><span class="token punctuation">;</span>
+<span class="token comment">// type SizeMap = &#123;</span>
+<span class="token comment">//     small: number,</span>
+<span class="token comment">//     default: number,</span>
+<span class="token comment">//     big: number</span>
+<span class="token comment">// &#125;</span>
+
+<span class="token comment">//类型递归</span>
+type DeepReadOnly<span class="token operator">&lt;</span><span class="token constant">T</span><span class="token operator">></span> <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    readonly <span class="token punctuation">[</span><span class="token constant">P</span> <span class="token keyword">in</span> keyof <span class="token constant">T</span><span class="token punctuation">]</span><span class="token operator">:</span> DeepReadOnly<span class="token operator">&lt;</span><span class="token constant">T</span><span class="token punctuation">[</span><span class="token constant">P</span><span class="token punctuation">]</span><span class="token operator">></span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+<span class="token comment">//readonly [P in keyof T]: [DeepReadOnly&lt;T[P]>]</span>
+type TestObject <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+        <span class="token literal-property property">b</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+            <span class="token literal-property property">c</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+
+type DeepTypeMap <span class="token operator">=</span> DeepReadOnly<span class="token operator">&lt;</span>TestObject<span class="token operator">></span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token literal-property property">obj</span><span class="token operator">:</span> DeepTypeMap <span class="token operator">=</span> <span class="token punctuation">&#123;</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span> <span class="token literal-property property">b</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span> <span class="token literal-property property">c</span><span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">&#125;</span> <span class="token punctuation">&#125;</span> <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+<span class="token comment">// obj.a.b.c = 2; will get type error</span>
+
+<span class="token keyword">interface</span> <span class="token class-name">SomeProps</span> <span class="token punctuation">&#123;</span>
+    <span class="token literal-property property">a</span><span class="token operator">:</span> string<span class="token punctuation">;</span>
+    <span class="token literal-property property">b</span><span class="token operator">:</span> number<span class="token punctuation">;</span>
+    <span class="token function-variable function">c</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">e</span><span class="token operator">:</span> MouseEvent</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">void</span><span class="token punctuation">;</span>
+    <span class="token function-variable function">d</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">e</span><span class="token operator">:</span> TouchEvent</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">void</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span>
+<span class="token comment">// 如何得到 'c' | 'd' ？</span>
+
+type GetFixedParams<span class="token operator">&lt;</span><span class="token constant">T</span><span class="token punctuation">,</span> <span class="token constant">C</span><span class="token operator">></span> <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    <span class="token punctuation">[</span><span class="token constant">P</span> <span class="token keyword">in</span> keyof <span class="token constant">T</span><span class="token punctuation">]</span><span class="token operator">:</span> <span class="token constant">T</span><span class="token punctuation">[</span><span class="token constant">P</span><span class="token punctuation">]</span> <span class="token keyword">extends</span> <span class="token class-name">C</span> <span class="token operator">?</span> <span class="token constant">P</span> <span class="token operator">:</span> never<span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">[</span>keyof <span class="token constant">T</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+type TestObj <span class="token operator">=</span> GetFixedParams<span class="token operator">&lt;</span>SomeProps<span class="token punctuation">,</span> Function<span class="token operator">></span> <span class="token comment">// "c" | "d"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <blockquote>
 <p>参考来源 <a target="_blank" rel="noopener" href="https://juejin.im/post/5d4285ddf265da03dd3d514b?utm_source=gold_browser_extension#heading-15">https://juejin.im/post/5d4285ddf265da03dd3d514b?utm_source=gold_browser_extension#heading-15</a></p>
@@ -285,13 +394,11 @@
 
   <div class="copyright">
     &copy; 
-    <span itemprop="copyrightYear">2025</span>
+    <span itemprop="copyrightYear">2026</span>
     <span class="with-love">
       <i class="fa fa-heart"></i>
     </span>
     <span class="author" itemprop="copyrightHolder">Roy</span>
-  </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
   </div>
 
     </div>
@@ -303,7 +410,6 @@
     <span class="toggle-line"></span>
     <span class="toggle-line"></span>
   </div>
-  <div class="sidebar-dimmer"></div>
   <div class="back-to-top" role="button" aria-label="返回顶部">
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>

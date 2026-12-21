@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 7.1.1">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
@@ -14,10 +15,10 @@
 
 
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.23.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism-vs","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="在我们去了解React Fiber之前，我们需要先了解到React的渲染机制，从而去探求为什么React会选择推出React Fiber来替换以前的模式。 React的渲染机制React会在内存中维护一棵虚拟的DOM树（V-DOM-TREE）。当数据(state)发生变化时，会自动更新虚拟DOM，生成一棵新的虚拟DOM树。通过 Diff 两棵树来找到变化的部分，从而得到一个更新的集合（Patch）">
 <meta property="og:type" content="article">
@@ -27,6 +28,28 @@
 <meta property="og:description" content="在我们去了解React Fiber之前，我们需要先了解到React的渲染机制，从而去探求为什么React会选择推出React Fiber来替换以前的模式。 React的渲染机制React会在内存中维护一棵虚拟的DOM树（V-DOM-TREE）。当数据(state)发生变化时，会自动更新虚拟DOM，生成一棵新的虚拟DOM树。通过 Diff 两棵树来找到变化的部分，从而得到一个更新的集合（Patch）">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://pic1.zhimg.com/80/v2-de478ba837d05e597cbf629b176e2aac_1440w.jpg">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_1.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_2.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_3.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_4.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_5.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_6.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_7.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_8.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_9.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_10.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_11.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_12.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_13.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_14.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_15.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_16.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_17.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_18.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_19.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_20.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_21.webp">
+<meta property="og:image" content="http://example.com/2021/04/22/react_fiber/fiber_22.webp">
 <meta property="article:published_time" content="2021-04-22T14:08:37.000Z">
 <meta property="article:modified_time" content="2024-02-01T08:54:03.969Z">
 <meta property="article:author" content="Roy">
@@ -52,7 +75,6 @@
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
@@ -79,9 +101,7 @@
   <main class="main">
     <div class="column">
       <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏" role="button">
-    </div>
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
   </div>
 
   <div class="site-meta">
@@ -93,14 +113,17 @@
     </a>
   </div>
 
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="搜索" role="button">
-    </div>
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
   </div>
 </div>
 
 
 
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
 
 
 
@@ -154,6 +177,11 @@
       </div>
   </nav>
 </div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/royooooooo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;royooooooo" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
 
         </div>
       </div>
@@ -238,16 +266,16 @@
 <p><img src="https://pic1.zhimg.com/80/v2-de478ba837d05e597cbf629b176e2aac_1440w.jpg" alt="img"></p>
 <span id="more"></span>
 <h3 id="虚拟DOM"><a href="#虚拟DOM" class="headerlink" title="虚拟DOM"></a>虚拟DOM</h3><p>V-DOM（虚拟DOM）是对真实DOM的抽象，本质上是一个JS对象。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_1.webp" class="">
 
 <ul>
 <li>传统的Web App通过和DOM的直接交互来构建和监听事件的发生，但是频繁的变动DOM会导致浏览器的回流或者重绘，影响性能。通过V-DOM，我们可以尽可能一次性将差异更新到DOM中，解决了部分性能问题</li>
 <li>通过V-DOM的抽象，我们将真实的渲染和逻辑的构建拆分开，更好的实现跨平台开发</li>
 </ul>
 <h2 id="React-Fiber之前的不足"><a href="#React-Fiber之前的不足" class="headerlink" title="React Fiber之前的不足"></a>React Fiber之前的不足</h2><p>在React16之前的版本，调节器(stack reconciler)更新DOM树的时候是采用自顶向下递归的方式，从根组件（首次渲染）或调用<code>setStatus</code>的组件开始去更新子节点。组件树越复杂，递归遍历的成本越高，再加上JS本身只运行在主线程，就会造成持续占用主线程。如果由于执行JS脚本耗费时间较多，就会导致主线程上的布局、动画等周期性任务以及交互任务无法立即处理，就会造成视觉上的卡顿。</p>
-<h3 id="浏览器的渲染"><a href="#浏览器的渲染" class="headerlink" title="浏览器的渲染"></a>浏览器的渲染</h3>
+<h3 id="浏览器的渲染"><a href="#浏览器的渲染" class="headerlink" title="浏览器的渲染"></a>浏览器的渲染</h3><img src="/2021/04/22/react_fiber/fiber_2.webp" class="">
 
-<h3 id="耗时操作的参与"><a href="#耗时操作的参与" class="headerlink" title="耗时操作的参与"></a>耗时操作的参与</h3>
+<h3 id="耗时操作的参与"><a href="#耗时操作的参与" class="headerlink" title="耗时操作的参与"></a>耗时操作的参与</h3><img src="/2021/04/22/react_fiber/fiber_3.webp" class="">
 <p>正常的屏幕刷新率是60帧，即1秒钟绘制60帧画面。浏览器每一帧可能会做的工作，并且有对应的执行顺序：</p>
 <ul>
 <li>处理用户交互事件</li>
@@ -260,13 +288,13 @@
 <p>如果我们的JS代码持续占用主线程，就可能导致渲染下一帧去处理用户的交互事件不能立马处理，用户不能立马得到反馈，造成屏幕卡顿的感觉。</p>
 <h3 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a>解决方案</h3><p>如果把渲染过程拆分成多个子任务，每次完成一小部分后，去询问是否还有剩余时间，如果有，则继续下一个任务；如果没有，挂起当前执行的任务，将控制权交给主线程，等待主线程空闲了或者优先级较高的任务执行结束后再继续执行。这种调度式的策略被称为合作式调度(Cooperative Scheduling)，也是操作系统常用的调度策略之一。</p>
 <h2 id="React-Fiber"><a href="#React-Fiber" class="headerlink" title="React Fiber"></a>React Fiber</h2><h3 id="什么是Fiber"><a href="#什么是Fiber" class="headerlink" title="什么是Fiber"></a>什么是Fiber</h3><p>基于上文的解决方案，在React中提出了将任务分解为单元，每一个单元就算作一个<code>Fiber</code>。通过按照优先级来调度子任务，分段来更新，将同步渲染转为异步渲染。即通过将渲染任务分解为单元后，根据优先级来使用API调度，异步执行指定任务。浏览器提供了一个<code>requestIdleCallback</code>的<a target="_blank" rel="noopener" href="https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestIdleCallback">API</a>，可以实现在主事件循环上执行后台和低优先级工作。但是其兼容性并不佳，所以React做了一个Polyfill，具体实现可以参考<a target="_blank" rel="noopener" href="https://www.huaweicloud.com/articles/35350dd296b083c022e41a043caf6bdf.html">该链接</a>。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_4.webp" class="">
 
 <h3 id="Fiber架构"><a href="#Fiber架构" class="headerlink" title="Fiber架构"></a>Fiber架构</h3><p>Stack-Recocilation(React 16以前)：JSX中创建（或更新）一些元素，react会根据这些元素创建（或更新）Virtual DOM，然后根据更新前后virtual DOM的区别，去修改真正的DOM。在stack reconciler下，DOM的更新是同步的，通过递归的方式进行渲染，发现一个或几个instance有更新，会立即执行DOM更新操作。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_5.webp" class="">
 
 <p>Fiber-Recocilation：React 16版本提出了一个更先进的调和器，它允许渲染进程分段完成，而不是必须一次性完成，中间可以返回至主进程控制执行其他任务。而这是通过计算部分组件树的变更，并暂停渲染更新，询问主进程是否有更高需求的绘制或者更新任务需要执行，这些高需求的任务完成后才开始渲染。这一切的实现是在代码层引入了一个新的数据结构-Fiber对象，每一个组件实例对应有一个fiber实例，此fiber实例负责管理组件实例的更新，渲染任务及与其他fiber实例的联系。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_6.webp" class="">
 
 <h3 id="Fiber的工作流程"><a href="#Fiber的工作流程" class="headerlink" title="Fiber的工作流程"></a>Fiber的工作流程</h3><p>在讲解Fiber的工作流程的时候，会涉及到几个关键概念：</p>
 <ul>
@@ -277,52 +305,52 @@
 <p>我们将会在接下来的示例讲解中来了解这三个关键概念。</p>
 <ol>
 <li><p>当前页面包含一个列表，通过该列表渲染出一个button和一组Item，Item中包含一个div，其中的内容为数字。通过点击button，可以使列表中的所有数字进行平方。另外有一个按钮，点击可以调节字体大小。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_7.webp" class="">
 </li>
 <li><p>页面渲染完成后，就会初始化生成一个Fiber Tree（下图中current）。还会维护一个workInProgressTree。workInProgressTree用于计算更新，完成reconciliation过程。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_8.webp" class="">
 </li>
 <li><p>用户点击平方按钮后，利用各个元素平方后的list调用setState，react会把当前的更新送入list组件对应的update queue中。但是react并不会立即执行对比并修改DOM的操作。而是交给scheduler去处理。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_9.webp" class="">
 </li>
 <li><p>Scheduler会调用<code>reqeustIdelCallback</code>去请求空闲期的时间来处理任务</p>
-
-
+<img src="/2021/04/22/react_fiber/fiber_10.webp" class="">
+<img src="/2021/04/22/react_fiber/fiber_11.webp" class="">
 </li>
 <li><p>因为根节点上的更新队列为空，所以直接从fiber-tree上将根节点复制到workInProgressTree中去。根节点中包含指向子节点（List）的指针。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_12.webp" class="">
 </li>
 <li><p>根节点没有什么更新操作，根据其child指针，接下来把List节点及其对应的update queue也复制到workinprogress中。List插入后，向其父节点返回，标志根节点的处理完成。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_13.webp" class="">
 </li>
 <li><p>根节点处理完成后，react此时检查时间片是否用完。如果没有用完，根据其保存的下个工作单元的信息开始处理下一个节点List。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_14.webp" class="">
 </li>
 <li><p>在获取到最新的state值后，react会更新List的state和props值，调用render，然后得到一组通过更新后的list值生成的<strong>elements</strong>。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_15.webp" class="">
 </li>
 <li><p>button没有任何子节点，所以此时可以返回，并标志button处理完成。如果button有改变，需要打上tag，但是当前情况没有，只需要标记完成即可。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_16.webp" class="">
 </li>
 <li><p>第二个Item shouldComponentUpdate返回true，所以需要打上tag，标志需要更新，复制div，调用render，讲div中的内容从2更新为4，因为div有更新，所以标记div。当前节点处理完成。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_17.webp" class="">
 </li>
 <li><p>下一个工作单元是Item，在进入Item之前，检查时间。但这个时候时间用完了。此时react必须交换主线程，并告诉主线程以后要为其分配时间以完成剩下的操作。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_18.webp" class="">
 </li>
 <li><p>当主线程任务结束，处于空闲状态，则开始执行react剩下的操作，跟上一个Item的处理流程几乎一样，完成整个fiber-tree和workInProgress的更新</p>
-
+<img src="/2021/04/22/react_fiber/fiber_19.webp" class="">
 </li>
 <li><p>完成后，Item向List返回并merge effect。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_20.webp" class="">
 </li>
 <li><p>此时List向根节点返回并merge effect，所有节点都可以标记完成了。此时react将workInProgress标记为pendingCommit。</p>
-
+<img src="/2021/04/22/react_fiber/fiber_21.webp" class="">
 </li>
 <li><p>此时，要做的是还是检查时间够不够用，如果没有时间，会等到时间再去提交修改到DOM。进入到阶段2后，reacDOM会根据阶段1计算出来的effect-list来更新DOM。</p>
 </li>
 <li><p>更新完DOM之后，workInProgress就完全和DOM保持一致了，为了让当前的fiber-tree和DOM保持一直，react交换了current和workinProgress两个指针</p>
-</li>
+<img src="/2021/04/22/react_fiber/fiber_22.webp" class=""></li>
 </ol>
 <p>至此，整个更新操作就结束了。刚才的三个概念 Fiber Tree，WorkInProgress Tree，Effects List 在其中发挥的作用是否清楚了。我们再来归纳一下：</p>
 <ul>
@@ -332,7 +360,15 @@
 </ul>
 <h3 id="任务分片的优先级"><a href="#任务分片的优先级" class="headerlink" title="任务分片的优先级"></a>任务分片的优先级</h3><p>任务分片，或者叫工作单元(work unit)，是怎么拆分的呢。因为在Reconciliation阶段任务分片可以被打断，用来执行优先级高的任务。如何拆分一个任务就很重要了。</p>
 <p>为了达到任务分片的效果，就需要有一个调度器 (Scheduler) 来进行任务分配。任务的优先级有六种：</p>
-<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">export</span> <span class="keyword">type</span> <span class="title class_">PriorityLevel</span> = <span class="number">0</span> | <span class="number">1</span> | <span class="number">2</span> | <span class="number">3</span> | <span class="number">4</span> | <span class="number">5</span>;</span><br><span class="line"><span class="variable language_">module</span>.<span class="property">exports</span> = &#123;</span><br><span class="line">    synchronous，<span class="comment">//0,synchronous首屏（首次渲染）用，要求尽量快，不管会不会阻塞UI线程</span></span><br><span class="line">    task，<span class="comment">//1,在next tick之前执行</span></span><br><span class="line">    animation，<span class="comment">//2,animation通过requestAnimationFrame来调度，这样在下一帧就能立即开始动画过程                                                                                                                                                                               </span></span><br><span class="line">    high，<span class="comment">//3,在不久的将来立即执行</span></span><br><span class="line">    low，<span class="comment">//4,稍微延迟执行也没关系</span></span><br><span class="line">    offscreen，<span class="comment">//5,下一次render时或scroll时才执行</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<pre class="line-numbers language-typescript" data-language="typescript"><code class="language-typescript"><span class="token keyword">export</span> <span class="token keyword">type</span> <span class="token class-name">PriorityLevel</span> <span class="token operator">=</span> <span class="token number">0</span> <span class="token operator">|</span> <span class="token number">1</span> <span class="token operator">|</span> <span class="token number">2</span> <span class="token operator">|</span> <span class="token number">3</span> <span class="token operator">|</span> <span class="token number">4</span> <span class="token operator">|</span> <span class="token number">5</span><span class="token punctuation">;</span>
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
+    synchronous，<span class="token comment">//0,synchronous首屏（首次渲染）用，要求尽量快，不管会不会阻塞UI线程</span>
+    task，<span class="token comment">//1,在next tick之前执行</span>
+    animation，<span class="token comment">//2,animation通过requestAnimationFrame来调度，这样在下一帧就能立即开始动画过程                                                                                                                                                                               </span>
+    high，<span class="token comment">//3,在不久的将来立即执行</span>
+    low，<span class="token comment">//4,稍微延迟执行也没关系</span>
+    offscreen，<span class="token comment">//5,下一次render时或scroll时才执行</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="双缓冲原理"><a href="#双缓冲原理" class="headerlink" title="双缓冲原理"></a>双缓冲原理</h3><p>通过刚才的流程我们可以了解到，在更新渲染过程中有两棵树，Fiber Tree和WIP Tree。WIP Tree用于反映要刷新到屏幕的节点状态，当WIP Tree构建结束后，会丢掉以前的Fiber Tree，将WIP作为Fiber Tree用于下次更新。</p>
 <p>这样做的好处：</p>
@@ -392,13 +428,11 @@
 
   <div class="copyright">
     &copy; 
-    <span itemprop="copyrightYear">2025</span>
+    <span itemprop="copyrightYear">2026</span>
     <span class="with-love">
       <i class="fa fa-heart"></i>
     </span>
     <span class="author" itemprop="copyrightHolder">Roy</span>
-  </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
   </div>
 
     </div>
@@ -410,7 +444,6 @@
     <span class="toggle-line"></span>
     <span class="toggle-line"></span>
   </div>
-  <div class="sidebar-dimmer"></div>
   <div class="back-to-top" role="button" aria-label="返回顶部">
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
