@@ -1,0 +1,783 @@
+<!DOCTYPE html><html dir="ltr" lang="zh-CN" class="overflow-y-scroll motion-safe:scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://royooooooo.github.io/posts/2026/09/01/AI%E6%97%B6%E4%BB%A3%E7%9A%84%E6%95%8F%E6%8D%B7%E5%BC%80%E5%8F%91/"><meta name="generator" content="Astro v7.4.12"><!-- Font --><style>@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/2213c1e7fbe06cc7.woff") format("woff"), url("/_astro/fonts/b87f789471b4c602.ttf") format("truetype");font-display:swap;font-weight:300;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/c487dbd9c215141e.woff") format("woff"), url("/_astro/fonts/bb0c016d60298234.ttf") format("truetype");font-display:swap;font-weight:400;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/0976c79a1e97c08d.woff") format("woff"), url("/_astro/fonts/b3e69a4f03324880.ttf") format("truetype");font-display:swap;font-weight:500;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/3c46d5a1dde2929d.woff") format("woff"), url("/_astro/fonts/0ff1dfaf1dff21d0.ttf") format("truetype");font-display:swap;font-weight:600;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/e9aa617e80052f4b.woff") format("woff"), url("/_astro/fonts/d9a5ad8b8018e5de.ttf") format("truetype");font-display:swap;font-weight:700;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/5056f1a50e5e7744.woff") format("woff"), url("/_astro/fonts/3e4dac0d0220e48a.ttf") format("truetype");font-display:swap;font-weight:300;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/e734307f8c328338.woff") format("woff"), url("/_astro/fonts/ba3036786bf88603.ttf") format("truetype");font-display:swap;font-weight:400;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/dfa89044152f7da4.woff") format("woff"), url("/_astro/fonts/39aec4e7fc7cc077.ttf") format("truetype");font-display:swap;font-weight:500;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/8bbd58b325585200.woff") format("woff"), url("/_astro/fonts/b33609507afd910d.ttf") format("truetype");font-display:swap;font-weight:600;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/_astro/fonts/035035a9ddbd14aa.woff") format("woff"), url("/_astro/fonts/50fcf54bf575f53f.ttf") format("truetype");font-display:swap;font-weight:700;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}:root{--font-google-sans-code:"Google Sans Code-1a30c214885cb404","Google Sans Code-1a30c214885cb404 fallback: Courier New",monospace;}</style><!-- Primary meta --><title>AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery | 蝴蝶效应</title><meta name="title" content="AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery | 蝴蝶效应"><meta name="description" content="看完 OpenSpec，我更关心的未必是要不要长期维护一份 Spec。AI 开始大量写代码以后，业务事实放在哪、谁做决策、什么时候该停下来、怎么用足够便宜的证据证明业务正确，这些问题可能更值得想。"><meta name="author" content="Roy"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="蝴蝶效应"><meta property="og:title" content="AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery | 蝴蝶效应"><meta property="og:description" content="看完 OpenSpec，我更关心的未必是要不要长期维护一份 Spec。AI 开始大量写代码以后，业务事实放在哪、谁做决策、什么时候该停下来、怎么用足够便宜的证据证明业务正确，这些问题可能更值得想。"><meta property="og:url" content="https://royooooooo.github.io/posts/2026/09/01/AI%E6%97%B6%E4%BB%A3%E7%9A%84%E6%95%8F%E6%8D%B7%E5%BC%80%E5%8F%91/"><meta property="og:image" content="https://royooooooo.github.io/default-og.jpg"><!-- Twitter / X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://royooooooo.github.io/posts/2026/09/01/AI%E6%97%B6%E4%BB%A3%E7%9A%84%E6%95%8F%E6%8D%B7%E5%BC%80%E5%8F%91/"><meta property="twitter:title" content="AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery | 蝴蝶效应"><meta property="twitter:description" content="看完 OpenSpec，我更关心的未必是要不要长期维护一份 Spec。AI 开始大量写代码以后，业务事实放在哪、谁做决策、什么时候该停下来、怎么用足够便宜的证据证明业务正确，这些问题可能更值得想。"><meta property="twitter:image" content="https://royooooooo.github.io/default-og.jpg"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="蝴蝶效应" href="https://royooooooo.github.io/rss.xml"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) --><meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-01T13:57:00.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery | 蝴蝶效应","datePublished":"2026-09-01T13:57:00.000Z","author":[{"@type":"Person","name":"Roy","url":"https://github.com/royooooooo"}]}</script><!--
+      Inline FOUC-prevention script: sets data-theme on <html> before
+      the browser paints. Runs synchronously, no defer/async.
+    --><script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const root = document.firstElementChild;
+        root?.setAttribute("data-theme", theme);
+        root?.classList.toggle("dark", theme === "dark");
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><link rel="stylesheet" href="/_astro/Footer.CssF28ko.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/index.CVT8B135.css"><style>[data-astro-transition-scope="astro-bztu2lml-1"] { view-transition-name: ai; }@layer astro { ::view-transition-old(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ai) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-2"] { view-transition-name: agile; }@layer astro { ::view-transition-old(agile) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(agile) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(agile) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(agile) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-3"] { view-transition-name: sdd; }@layer astro { ::view-transition-old(sdd) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(sdd) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(sdd) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(sdd) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"><a id="skip-to-content" href="#main-content" class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4">跳到正文</a><header class="app-layout flex flex-col items-center justify-between sm:flex-row"><div class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"><a href="/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none">蝴蝶效应</a><nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"><button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-items" data-label-open="打开菜单" data-label-close="关闭菜单"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden" viewBox="0 0 24 24" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" viewBox="0 0 24 24" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 6h16M7 12h13M10 18h10" /></svg></button><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/posts/" class="active-nav">文章</a></li><li class="col-span-2"><a href="/tags/">标签</a></li><li class="col-span-2"><a href="/about/">关于</a></li><li class="col-span-2"><a href="/archives/" title="归档" aria-label="归档" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" /></svg><span class="sm:sr-only">归档</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/search/" title="搜索" aria-label="搜索" class="group inline-flex items-center gap-1 hover:text-accent focus-outline relative size-8"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" /></svg><span class="sr-only">搜索</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="切换主题" aria-label="auto" aria-live="polite"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M14.828 14.828a4 4 0 1 0-5.656-5.656 4 4 0 0 0 5.656 5.656M6.343 17.657l-1.414 1.414M6.343 6.343 4.929 4.929M17.657 6.343l1.414-1.414M17.657 17.657l1.414 1.414M4 12H2M12 4V2M20 12h2M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}function t(){let e=document.getElementById(`skip-to-content`);e&&e.addEventListener(`click`,e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();let t=document.getElementById(`main-content`);t&&(t.setAttribute(`tabindex`,`-1`),t.addEventListener(`blur`,()=>t.removeAttribute(`tabindex`),{once:!0}),t.focus(),t.scrollIntoView())})}e(),document.addEventListener(`astro:after-swap`,e),t(),document.addEventListener(`astro:after-swap`,t);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 6-6 6 6 6" /></svg><span>返回</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="app-layout" data-pagefind-body><h1 style="view-transition-name:p-2026-09-01-aiu0065f6u004ee3u007684u00654fu006377u005f00u0053d1" class="text-accent inline-block text-2xl font-bold sm:text-3xl">AI 时代的敏捷开发：从 Spec-Driven Development 到 Business-Driven Delivery</h1><div class="my-2 flex items-center gap-2"><div class="text-muted-foreground flex items-center gap-x-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 min-w-5.5" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time class="text-sm sm:text-base" datetime="2026-09-01T13:57:00.000Z">2026年9月1日</time></div><span aria-hidden="true" class="text-muted-foreground max-sm:hidden hidden">|</span></div><div class="post-body mt-8"><aside class="toc-side" data-pagefind-ignore><a href="#article" class="toc-skip">跳到目录</a><nav aria-labelledby="toc-side-label" data-toc-nav><h2 id="toc-side-label" class="toc-label">目录</h2><ol><li><a href="#从-openspec-说起">从 OpenSpec 说起</a></li><li><a href="#spec-可能是第二套事实源">Spec 可能是第二套事实源</a></li><li><a href="#业务事实和技术事实">业务事实和技术事实</a><ol><li><a href="#ticket-id-像外键">Ticket ID 像外键</a></li></ol></li><li><a href="#sdd-值得留下的东西">SDD 值得留下的东西</a></li><li><a href="#ready-for-ai-dev">Ready for AI Dev</a></li><li><a href="#以业务卡为中心的交付流程">以业务卡为中心的交付流程</a><ol><li><a href="#澄清结果要回到业务卡">澄清结果要回到业务卡</a></li><li><a href="#状态机比-agent-重要">状态机比 Agent 重要</a></li><li><a href="#什么时候必须停下来">什么时候必须停下来</a></li></ol></li><li><a href="#测试会变成什么样">测试会变成什么样</a><ol><li><a href="#dev-agent-和-test-agent">Dev Agent 和 Test Agent</a></li><li><a href="#business-scenario-不等于-e2e">Business Scenario 不等于 E2E</a></li><li><a href="#测试套件也要有生命周期">测试套件也要有生命周期</a></li></ol></li><li><a href="#还没想清楚的问题">还没想清楚的问题</a></li><li><a href="#参考">参考</a></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>回到顶部</button></nav></aside><script type="module">var e;function t(){e?.(),e=void 0;let t=Array.from(document.querySelectorAll(`[data-toc-nav] a[href^='#']`));if(!t.length)return;let n=[...new Set(t.map(e=>decodeURIComponent(e.hash.slice(1))))].map(e=>document.getElementById(e)).filter(e=>e!==null),r=null,i=0;function a(){i=0;let e=document.documentElement,a=e.scrollTop+innerHeight>=e.scrollHeight-2,o=null;for(let e of n){if(e.getBoundingClientRect().top>96)break;o=e}a&&(o=n[n.length-1]??o);let s=o?.id??null;if(s!==r){r=s;for(let e of t){let t=decodeURIComponent(e.hash.slice(1))===s;t?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`);let n=e.closest(`:is(.toc-side, .toc-popover) nav > ol`);if(t&&n&&n.scrollHeight>n.clientHeight){let t=e.offsetTop-n.clientHeight/2,r=matchMedia(`(prefers-reduced-motion: reduce)`).matches;n.scrollTo({top:t,behavior:r?`auto`:`smooth`})}}}}let o=()=>{i||=requestAnimationFrame(a)},s=document.querySelector(`.toc-side [data-back-to-top]`),c=()=>scrollTo(0,0);s?.addEventListener(`click`,c),addEventListener(`scroll`,o,{passive:!0}),addEventListener(`resize`,o),a(),e=()=>{s?.removeEventListener(`click`,c),removeEventListener(`scroll`,o),removeEventListener(`resize`,o),cancelAnimationFrame(i)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><article id="article" class="w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><h2 id="从-openspec-说起">从 OpenSpec 说起</h2>
+<p>前阵子看 OpenSpec，顺着把 Spec-Driven Development（SDD）也翻了一遍。它是面向 AI Coding 的工具，想法是把开发过程从 <code>Prompt → Code</code> 变成 <code>Intent → Spec → Design / Plan → Tasks → Code</code>。</p>
+<p>直觉上这很合理。相比人类开发者，AI 更需要明确、持久、结构化的上下文。</p>
+<p>但放到一个多人长期维护的项目里，马上就有一个问题：代码、测试、JIRA、Confluence、Spec 都在描述业务行为，Spec 到底是在减少上下文的噪音，还是在制造新的噪音？</p>
+<p>我后来越想越觉得，OpenSpec 本身反而不是重点。重点是：AI Agent 开始大量参与开发以后，团队要怎么重新组织“业务需求 → 澄清 → 实现 → 测试 → 交付”这条链路。</p>
+<h2 id="spec-可能是第二套事实源">Spec 可能是第二套事实源</h2>
+<p>OpenSpec 用 <code>openspec/specs/</code> 表示系统当前应该具有的行为，用 <code>openspec/changes/</code> 表示正在发生的修改。理论上区分得很清楚：当前事实、未来变化、历史记录。</p>
+<p>可真实项目里的事实源还有 JIRA、Confluence、Code、Tests 和 Git。很容易出现 JIRA 说 A，Confluence 说 B，Spec 说 C，代码说 D，测试说 E。这时候 AI 面对的问题已经变成 context arbitration：到底该信谁？</p>
+<p>举个具体的例子。Spec 写着退款期 30 天，代码和测试里已经是 60 天，只是因为两个月前业务改过，Spec 没同步。如果 AI 把 Spec 当权威来源，它可能把正确的代码改回错误的行为，也可能基于 30 天的假设去开发新功能。</p>
+<p>没有 Spec 时，AI 至少还会从代码、测试、类型、调用点和 Git 历史里推系统的真实行为。一份看起来很权威、实际已经过期的 Spec，是在额外制造错误信号。所以我倾向于认为，过期 Spec 可能比没有 Spec 更危险。</p>
+<p>Spec 的价值不能由“它存在”来证明。该问的是：它是否比 AI 直接读代码和现有工程证据更可信？</p>
+<h2 id="业务事实和技术事实">业务事实和技术事实</h2>
+<p>再往前一步：如果 Git 的 commit message 和 PR description 写得足够详细，OpenSpec 做的很多事，Git 是不是已经能做了？</p>
+<p>能覆盖相当一部分。比如一个 commit：</p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="text"><code><span class="line"><span>[PAY-1823] Change refund window from 30 to 60 days</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reason:</span></span>
+<span class="line"><span>30 days is insufficient for international orders.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Affected:</span></span>
+<span class="line"><span>- RefundPolicy</span></span>
+<span class="line"><span>- RefundController</span></span>
+<span class="line"><span>- RefundPolicyTest</span></span></code></pre>
+<p>以后 AI 可以 <code>git blame</code> 到这次 commit，从 message 里拿到 <code>PAY-1823</code>，再通过 MCP 去 JIRA 取业务卡。谁改的、为什么改、对应什么需求、当时有哪些验收条件，这条线就都接上了。</p>
+<p>Git 记录的是系统怎么变成今天这样；Spec 更擅长表达系统今天应该是什么样、准备变成什么样。有点像 Event Sourcing：Git history 是 events，Current Spec 是 materialized current state。只不过 AI 现在越来越会从代码、测试、Git 历史和 PR 里重建 state，这样一来 OpenSpec 的独特价值就剩下两块：还没实现的未来状态，以及按业务 capability 整理好的当前状态视图。如果 JIRA / Confluence 已经能表达未来的业务状态，第一块的价值也在缩水。</p>
+<p>我觉得比较自然的边界是：</p>
+<div class="table-wrapper" tabindex="0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>放什么</th><th>放在哪</th></tr></thead><tbody><tr><td>业务事实</td><td>JIRA / Confluence</td></tr><tr><td>技术事实</td><td>Code / Tests / ADR</td></tr><tr><td>技术演变历史</td><td>Git / PR</td></tr><tr><td>两边的关系</td><td>Ticket ID</td></tr></tbody></table></div>
+<p>如果 AI 能通过 MCP 直接访问 JIRA 和 Confluence，就没必要再来一遍 <code>JIRA → 复制到 OpenSpec → AI 读 OpenSpec</code>。每多一次同步，就多一次 drift 的机会。</p>
+<h3 id="ticket-id-像外键">Ticket ID 像外键</h3>
+<p>约定 PR 和 commit 都带上 <code>PAY-1823</code>，链路就是：</p>
+<p><code>Code → git blame → Commit → PAY-1823 → MCP → JIRA → Confluence</code></p>
+<p>业务上下文没有被复制，只是建立了引用。Ticket ID 在这里的角色很像业务世界和代码世界之间的外键。</p>
+<h2 id="sdd-值得留下的东西">SDD 值得留下的东西</h2>
+<p>既然 JIRA、Confluence、Git 和 MCP 都有了，为什么 SDD 还在流行？我觉得它的价值未必在于“又多了一套文档”，而是 AI 生成代码太快，理解错的代价变大了。</p>
+<p>传统开发里，理解错需求以后大概是这样：写一天代码，提 PR，人在 Review 时发现方向错了。现在可能是：理解错需求，Agent 十分钟改了 30 个文件，顺手写了几十个测试，API 和数据库也改了，所有 test 还是绿的。</p>
+<p>所以 Review 点得往前挪：</p>
+<p><code>Requirement → AI 理解 → Human Review → Implementation</code></p>
+<p>而不是：</p>
+<p><code>Requirement → AI 大量生成 → Human Review 3000 行代码</code></p>
+<p>SDD 最大的现实价值，可能就是把错误控制点从“实现之后”提前到“理解之后”。这和要不要长期保存一份 Spec 是两件事。</p>
+<p>顺着这个思路，SDD 可以拆成两种用法。</p>
+<p>一种是 Spec 作为长期的业务 Source of Truth：<code>Spec → Code</code>。问题是 JIRA、Confluence、Spec、Code、Tests 全都可能变成事实来源，长期 drift 的风险很高。</p>
+<p>另一种是 Spec 只作为当前任务的临时执行合同：</p>
+<p><code>JIRA / Confluence → AI refinement → 临时 Spec / Plan → Implementation</code></p>
+<p>长期的业务事实还在 JIRA / Confluence，Spec 只是 AI 对这次需求结构化理解后的 working artifact。需求做完，它不一定还要继续当永久业务知识库。第二种更合我的胃口：保留“先结构化理解，再生成代码”，但不留第二套业务事实源。</p>
+<h2 id="ready-for-ai-dev">Ready for AI Dev</h2>
+<p>传统看板上的 <code>Ready for Dev</code>，很多时候其实是 <code>Ready for People Dev</code>。因为进了开发以后，还默认可以开 kickoff、结对、随时问 BA、找 PM、讨论 edge case。很多上下文是靠人即时补全的。</p>
+<p>AI Agent 更适合一个标准更高一点的 Ready，可以叫 <code>Ready for AI Dev</code>。它不要求所有事情都百分之百确定，而是：<strong>已经没有会显著改变实现方向的 blocking ambiguity。</strong></p>
+<p>比如“支持订阅取消”就不够 Ready：立即取消还是周期结束取消？trial 用户怎么处理？退款吗？取消后还能不能用到周期结束？</p>
+<p>写成下面这样，就接近 <code>Ready for AI Dev</code> 了：</p>
+<ul>
+<li>取消在计费周期结束时生效。</li>
+<li>Trial 用户立即取消。</li>
+<li>不按比例退款。</li>
+<li>已开通的权限保留到周期结束。</li>
+</ul>
+<p>这些确认可以让 AI 先跑一轮。检查业务目标、验收标准、业务规则、边界情况、失败行为、权限、依赖、兼容性、数据影响、不在范围内的事，然后输出 <code>Blocking ambiguity</code> 列表。没问题就 <code>AI Readiness: PASS</code>，有问题就 <code>NOT READY</code> 加上问题清单，交回给业务方。</p>
+<p>这相当于把 refinement 自动化了一部分。需求澄清被前移了，但我不觉得这是把敏捷变回瀑布。</p>
+<h2 id="以业务卡为中心的交付流程">以业务卡为中心的交付流程</h2>
+<p>继续往外推，可以得到一条比 SDD 更完整的流程：</p>
+<p><code>Backlog → Requirement Agent → 有阻塞问题就去 Waiting for Human → 人回答后接着 refinement → Ready for AI Dev → Tech Analysis → Ready for Implementation → Dev Agent → Test Agent → Review → Done</code></p>
+<p>这里不需要一个超级 Agent 从头做到尾。更现实的是几个不同职责的 Agent 围绕同一张业务卡协作：Requirement Agent 负责澄清，Tech Agent 做技术分析，Dev Agent 实现，Test Agent 验证，Review Agent 做检查。有点像传统团队里的 BA、Dev、QA、Reviewer，只是执行角色变了。</p>
+<p>人的精力会从敲代码、写 100 个 test、逐行确认实现，移到业务决策、架构决策、例外、风险和审批上。Review 的对象也可能从 2000 行代码，变成需求澄清、20 行的 Technical Solution、关键风险和最终的业务验证。</p>
+<h3 id="澄清结果要回到业务卡">澄清结果要回到业务卡</h3>
+<p>有一个原则容易被忽略：澄清不能只留在 AI 的 chat session 里。session 一结束，上下文就没了。</p>
+<p>AI 提问、人回答、最后得出的结论，应该回到 JIRA。Description / AC 放当前已经确认的业务事实，Comments 放澄清和决策的历史。比如讨论“trial 用户要不要按比例退款”，可以发生在评论里；最后定下来的“trial 用户取消立即生效，不退款”，要合并回 Description。</p>
+<p>不然 80 条 Comments 最后又变成一个新的上下文垃圾场。什么时候自动把结论合并回 Description、谁来批准，这也是需要治理的事。</p>
+<h3 id="状态机比-agent-重要">状态机比 Agent 重要</h3>
+<p>这套东西长期稳定的资产，可能不是某个 Agent。Claude、Codex、Cursor 都会换，模型和工具变得很快。</p>
+<p>值得维护的是状态、转换、质量门、职责、升级规则、事实源和人的权限边界。比如：</p>
+<p><code>Ready for AI Dev → In Development → Needs Human Decision → Resume → In Test → Review</code></p>
+<p>Agent 只是可替换的执行器。AI-native delivery 的核心，可能更多落在状态机和交接规则上。与其找最强的 Agent，不如把状态机设计可靠。</p>
+<h3 id="什么时候必须停下来">什么时候必须停下来</h3>
+<p>自动化程度越高，有一个风险越明显：AI 遇到不一致时，会不会自己“合理猜测”然后接着干？</p>
+<p>假设 JIRA 写的是所有用户退款期 60 天，现有代码里 VIP 是 90 天。AI 不应该自己判断“新需求应该覆盖 VIP”，也不应该默认“现有行为肯定不能变”。它应该进入 <code>Needs Business Clarification</code>，把问题写回业务卡。</p>
+<p>所以 Agent 的关键能力不只是“能不能继续执行”，还包括“能不能识别这里已经越过了自己有权决定的边界”。<code>Needs Human Decision</code> 应该是一等状态，Human-in-the-loop 该待的位置，就是这种需要决定权的分岔口。</p>
+<h2 id="测试会变成什么样">测试会变成什么样</h2>
+<p>聊到交付，绕不开测试。如果实现代码和 unit test 都由同一个 Dev Agent 写，unit test 还有多少独立验证价值？</p>
+<p>Agent 误解需求，按错误的理解实现，再按同样的错误理解生成 unit test，全绿。下次需求变了，它改代码顺手把测试也改了。很多 unit test 慢慢就成了实现代码的伴生物，而不是独立证明业务正确性的证据。</p>
+<h3 id="dev-agent-和-test-agent">Dev Agent 和 Test Agent</h3>
+<p>比较合理的分工可能是：</p>
+<ul>
+<li>Dev Agent：实现代码，同时写 unit test 和 regression test。</li>
+<li>Test Agent：从业务卡独立理解需求，设计业务验证。</li>
+</ul>
+<p>unit test 不会消失。纯函数、算法、价格计算、税务计算、状态机、parser、serializer、边界条件都很适合它，而且它给 AI 提供了非常快的局部反馈。以后的 unit test 可能更像 Agent 用的局部 regression harness，人不需要逐个读。</p>
+<p>需要独立的，是 Business Verification。如果 Test Agent 只是读完 Dev Agent 写的代码和测试，然后说一句“看起来没问题”，那它没有提供独立验证。更合理的是两边都从 JIRA / 验收标准独立出发。</p>
+<p>举个例子，验收标准写着“累计退款金额不能超过原支付金额”。Dev Agent 自己决定怎么实现；Test Agent 独立地问：我要怎么证明这个业务承诺成立？这样才能降低“错误理解 → 错误实现 → 错误测试 → 全绿”的概率。</p>
+<p>一句话概括：Dev Agent 证明实现内部自洽，Test Agent 证明业务需求被满足。</p>
+<h3 id="business-scenario-不等于-e2e">Business Scenario 不等于 E2E</h3>
+<p>如果所有业务规则都变成 E2E，每个需求带几个 scenario 永久进入 E2E regression，项目跑几年就是几千个 E2E。结果很可能是 coding 十分钟，testing 九十分钟，瓶颈只是从开发转移到测试。</p>
+<p>传统测试金字塔还是有用的：Unit 多、快、便宜；Integration / Contract 在中间；E2E 少、慢、贵。</p>
+<p>同一个 Business Scenario 可以用不同层级实现。比如“一个 ¥100 的订单已经退了 ¥80，再申请退 ¥30 被拒绝”，可以写成 domain test（10ms），也可以写成 service test（100ms）、API test（500ms）或者 E2E（8s）。</p>
+<p>Business Scenario 描述的是要证明什么，测试层级描述的是用什么成本证明。两者不该绑定。Business Scenario 是业务语义层，不是测试执行层。</p>
+<p>人和 AI 擅长的东西在这里刚好反过来。人更容易理解“打开页面、点按钮、看到结果”，所以习惯用 E2E 表达；AI 天然能读代码、依赖图、契约、领域模型、API 和数据流，更容易判断这条规则只是 domain invariant，domain test 就够了；涉及 external provider，用 contract test；必须证明真实用户 journey，才上 E2E。</p>
+<p>于是可以分开：人关心可读的业务意图，AI 负责高效的可执行验证。人不用读一堆 <code>assertEquals</code>、<code>verify</code>、<code>mock</code>，看一张“业务规则 → 验证层级 → 状态”的表就行。</p>
+<div class="table-wrapper" tabindex="0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>业务规则</th><th>验证方式</th><th>状态</th></tr></thead><tbody><tr><td>支持部分退款</td><td>Integration test</td><td>✓</td></tr><tr><td>退款金额不超过已支付金额</td><td>Domain test</td><td>✓</td></tr><tr><td>通知支付渠道</td><td>Contract test</td><td>✓</td></tr><tr><td>用户看到确认</td><td>E2E</td><td>✓</td></tr></tbody></table></div>
+<p>从这个角度看，Test Agent 很像一个从业务承诺生成验证证据的编译器。输入 JIRA / AC 里的“取消订阅后用户仍能访问到 billing cycle 结束”，它选择验证层级，可能映射成 service 层的 integration test，而不是硬生成 UI E2E。</p>
+<p>BDD 里的 Given / When / Then 已经把人类可读的 spec 和可执行测试连起来一次；再往前一步，Given / When / Then 不必直接对应 E2E。目标也可以从“每个需求都加更多测试”换成“每个重要的业务承诺都有足够便宜、足够可靠的自动化证据”。</p>
+<p>测试数量可能继续增长，但人读的会变少。AI 很擅长生成 boundary、null、error、combination、regression 这些测试，一个模块几百个 unit test 不奇怪。人更该 Review 的是业务场景，以及它们分别靠什么 evidence 被证明。这是关注重点的变化，不是严格的权限边界。</p>
+<h3 id="测试套件也要有生命周期">测试套件也要有生命周期</h3>
+<p>还有一个风险：测试只增加，从来不减少。AI 创建测试太容易了。</p>
+<p>所以 Test Agent 不能只是测试生成器，还要负责新增、合并、降级、删除和重新分层。一个需求开发时可能临时产生 20 个场景，交付完再看：哪些值得长期进 regression？哪些已经被低层测试覆盖？哪些只跑 nightly？哪些可以直接删？最后可能只有 3 个关键场景永久留下。</p>
+<p>测试套件和产品代码一样，需要持续维护，而不是无限追加。</p>
+<p>随着 regression suite 变大，每个 PR 全量执行迟早是瓶颈。AI 可以根据 changed files、dependency graph、business capability、历史失败、coverage 和 Git 历史来选测试：PR 上跑受影响的 unit test、相关 integration 和 3 个关键 E2E，作为 fast gate；main 上跑更广的回归；nightly 跑全量耗时套件。</p>
+<p>这里优化的目标该从测试数量换成单位执行时间能提供多少风险覆盖。AI 能生成更多代码、更多测试、更多文档以后，数量不再是稀缺资源，稀缺的是正确方向、可靠证据、低成本的反馈和高价值的人类注意力。</p>
+<h2 id="还没想清楚的问题">还没想清楚的问题</h2>
+<p>上面这些更像是推演，不是已经验证过的方案。至少有几个问题我还没有答案：</p>
+<ul>
+<li><code>Ready for AI Dev</code> 的标准要多严？太松，AI 会猜；太严，敏捷又变成 specification waterfall。哪些问题算 blocking，哪些可以当 assumption，哪些开发过程中自己决定，不同风险等级的需求要不要不同标准？</li>
+<li>Requirement Agent 怎么避免“它不知道自己不知道”？它说 Requirement is clear，但可能漏了一个关键业务场景。要加第二个 Review Agent，domain checklist，历史事故知识，还是现有代码分析？</li>
+<li>Jira Comments 怎么避免变成新的垃圾场？需要自动把结论 consolidation 回 Description / AC，但谁来审批？</li>
+<li>Tech Solution 要人 Review 到什么程度？不逐行看代码以后，可能看受影响组件、架构影响、迁移、风险和兼容性。什么级别的技术变化需要 human gate？可能得按风险分层。</li>
+<li>Test Agent 怎么保持独立性？如果它先读实现和测试，很容易被带偏。是不是应该先根据业务卡生成 Test Intent，再允许看实现？</li>
+<li>AC → Business Scenario → Evidence 的 traceability 怎么维护？怎么避免 ID、测试文件、业务卡再次 drift？可能得靠工具层支持。</li>
+<li>测试投资怎么衡量？<code>Risk coverage / execution time</code> 听起来比测试数量和代码覆盖率靠谱，但具体怎么定义，没有简单答案。</li>
+<li>Agent-driven 的看板会不会变成新的流程僵化？每张卡都 Requirement Agent → Approval → Tech Agent → Approval → Dev → QA，很容易又变成瀑布。可能要根据风险选流程：小改动直接 Dev → Test，普通需求走 Requirement → Dev → Test，复杂改动再加 Tech，高风险才上 human gate。</li>
+</ul>
+<p>另外，名字也有点麻烦。讨论时尝试用 Business-Driven Development 来概括，但 BDD 已经被 Behavior-Driven Development 用掉了，对外最好别用这个缩写。</p>
+<p>现在再回头看，最开始我想的是“OpenSpec 能不能帮 AI 更好地理解代码和需求”，后来问题变成了“谁才是 Source of Truth”，再后来是“能不能以业务卡为中心，设计一套 AI 驱动、人负责决策的交付流程”。</p>
+<p>AI 不只是多了一个开发工具。它可能逼着我们重新设计整个敏捷交付系统：信息放在哪里，谁做决策，什么时候自动推进，什么时候停下来，什么证据能证明业务正确。</p>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://github.com/Fission-AI/openspec">OpenSpec</a></li>
+<li><a href="https://github.com/github/spec-kit">GitHub Spec Kit</a></li>
+<li><a href="https://kiro.dev">Kiro</a></li>
+</ul></article></div><hr class="my-8 border-dashed"><div id="post-fab" class="post-fab" data-pagefind-ignore><button type="button" class="post-fab-btn" aria-label="目录" popovertarget="toc-popover" data-has-toc><span class="post-fab-progress" aria-hidden="true"></span><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-toc size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 6h11M12 12h8M15 18h5M5 6v.01M8 12v.01M11 18v.01" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-close size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-top size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg></button></div><div id="toc-popover" class="toc-popover" popover data-pagefind-ignore><nav aria-labelledby="toc-popover-label" data-toc-nav><h2 id="toc-popover-label" class="toc-label">目录</h2><ol><li><a href="#从-openspec-说起">从 OpenSpec 说起</a></li><li><a href="#spec-可能是第二套事实源">Spec 可能是第二套事实源</a></li><li><a href="#业务事实和技术事实">业务事实和技术事实</a><ol><li><a href="#ticket-id-像外键">Ticket ID 像外键</a></li></ol></li><li><a href="#sdd-值得留下的东西">SDD 值得留下的东西</a></li><li><a href="#ready-for-ai-dev">Ready for AI Dev</a></li><li><a href="#以业务卡为中心的交付流程">以业务卡为中心的交付流程</a><ol><li><a href="#澄清结果要回到业务卡">澄清结果要回到业务卡</a></li><li><a href="#状态机比-agent-重要">状态机比 Agent 重要</a></li><li><a href="#什么时候必须停下来">什么时候必须停下来</a></li></ol></li><li><a href="#测试会变成什么样">测试会变成什么样</a><ol><li><a href="#dev-agent-和-test-agent">Dev Agent 和 Test Agent</a></li><li><a href="#business-scenario-不等于-e2e">Business Scenario 不等于 E2E</a></li><li><a href="#测试套件也要有生命周期">测试套件也要有生命周期</a></li></ol></li><li><a href="#还没想清楚的问题">还没想清楚的问题</a></li><li><a href="#参考">参考</a></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>回到顶部</button></nav></div><script type="module">var e;function t(){e?.(),e=void 0;let t=document.documentElement,n=document.getElementById(`post-fab`),r=n?.querySelector(`button`),i=n?.querySelector(`.post-fab-progress`),a=document.getElementById(`toc-popover`),o=document.querySelector(`.toc-side > nav`);if(!n||!r||!i)return;let s=()=>{t.scrollTop=0,document.body.scrollTop=0},c=r.hasAttribute(`data-has-toc`),l=()=>{c||s()},u=()=>{a?.hidePopover&&a.matches(`:popover-open`)&&a.hidePopover()},d=e=>{let t=e.target;t.closest(`.toc-popover [data-back-to-top]`)?(s(),u()):t.closest(`.toc-popover a`)&&u()},f=e=>{let t=a?.querySelector(`nav > ol`);if(e.newState!==`open`||!t)return;let n=t.querySelector(`[aria-current]`);n&&t.scrollHeight>t.clientHeight&&(t.scrollTop=n.offsetTop-t.clientHeight/2)},p=null,m=0;function h(){m=0,n.toggleAttribute(`data-side-toc-hidden`,o?.offsetWidth===0),n.offsetWidth===0&&u();let e=t.scrollHeight-t.clientHeight,r=e>0?t.scrollTop/e:0;i.style.setProperty(`--progress`,`${r*100}%`);let a=c||r>.3;a!==p&&(n.toggleAttribute(`data-visible`,a),p=a)}let g=()=>{m||=requestAnimationFrame(h)};r.addEventListener(`click`,l),document.addEventListener(`click`,d),a?.addEventListener(`toggle`,f),addEventListener(`scroll`,g,{passive:!0}),addEventListener(`resize`,g),h(),e=()=>{r.removeEventListener(`click`,l),document.removeEventListener(`click`,d),a?.removeEventListener(`toggle`,f),removeEventListener(`scroll`,g),removeEventListener(`resize`,g),cancelAnimationFrame(m)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8"><div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0"><div><ul class="flex flex-wrap gap-4"><li><a data-astro-transition-scope="astro-bztu2lml-1" href="/tags/ai/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>AI</a></li><li><a data-astro-transition-scope="astro-bztu2lml-2" href="/tags/agile/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Agile</a></li><li><a data-astro-transition-scope="astro-bztu2lml-3" href="/tags/sdd/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>SDD</a></li></ul></div></div></div><div data-pagefind-ignore></div><hr class="my-8 border-dashed"><div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/posts/2025/05/07/浅谈GenAI/" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M5 12l6 6M5 12l6-6" /></svg><div><span>上一篇</span><div class="text-accent/85 text-sm">浅谈GenAI</div></div></a></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex flex-wrap items-center gap-1"><a href="https://github.com/royooooooo" title="蝴蝶效应 on Github" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span class="sr-only">蝴蝶效应 on Github</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>版权所有 &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>保留所有权利。</span></div></div></footer><script type="module">var e=`theme`,t=`light`,n=`dark`;function r(){return localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t)}var i=window.__theme?.value??r();function a(){localStorage.setItem(e,i),o()}function o(){let e=document.firstElementChild;e?.setAttribute(`data-theme`,i),e?.classList.toggle(`dark`,i===n),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,i);let t=window.getComputedStyle(document.body).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}function s(){o(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{i=i===t?n:t,a()})}s(),document.addEventListener(`astro:after-swap`,s),document.addEventListener(`astro:before-swap`,e=>{let t=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);t&&e.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{i=e?n:t,a()});</script></body></html><script data-astro-rerun>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className =
+      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
+    );
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className =
+        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  function attachCopyButtons() {
+    const copyButtonLabel = "Copy";
+    const codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset =
+        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
+
+      const topClass = hasFileNameOffset
+        ? "top-(--file-name-offset)"
+        : "-top-3";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector("code");
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? "");
+
+      button.innerText = "Copied";
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  /** Accessible image lightbox for article images. */
+  function initLightbox() {
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let overlay = null;
+    let lastFocused = null;
+    let removeDragListeners = null;
+
+    // Defer attribute mutations so they don't push the LCP timestamp.
+    // Event listeners below use delegation and don't need the attributes to exist yet.
+    requestAnimationFrame(() => {
+      const images = Array.from(article.querySelectorAll("img"));
+      for (const image of images) {
+        if (image.closest("a")) continue;
+        image.setAttribute("role", "button");
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("aria-haspopup", "dialog");
+        image.setAttribute(
+          "aria-label",
+          image.alt ? `Zoom image: ${image.alt}` : "Zoom image"
+        );
+      }
+    });
+
+    function open(src, alt, trigger) {
+      if (overlay) return;
+      lastFocused = trigger ?? document.activeElement;
+
+      overlay = document.createElement("div");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        alt ? `Image preview: ${alt}` : "Image preview"
+      );
+      overlay.className =
+        "fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", "Close image preview");
+      closeButton.className =
+        "absolute end-4 top-4 z-1 flex size-11 items-center justify-center rounded bg-black/50 text-3xl leading-none text-white";
+      closeButton.innerHTML = "&#10005;";
+      closeButton.addEventListener("click", close);
+
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "";
+      image.className =
+        "max-h-[90dvh] max-w-[90dvw] cursor-default object-contain transition-transform duration-100 ease-out motion-reduce:transition-none data-[zoom=drag]:cursor-grabbing data-[zoom=drag]:transition-none data-[zoom=in]:cursor-grab";
+
+      overlay.append(closeButton, image);
+      overlay.addEventListener("click", e => {
+        if (e.target === overlay && currentScale <= 1) close();
+      });
+
+      let currentScale = 1;
+      let translateX = 0;
+      let translateY = 0;
+      let initialDist = 0;
+      let initialScale = 1;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panStartTranslateX = 0;
+      let panStartTranslateY = 0;
+      let lastTapTime = 0;
+
+      function applyTransform() {
+        image.style.transform = `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`;
+        // A backdrop click only closes at fit size, so drop the zoom-out cursor while zoomed.
+        overlay?.classList.toggle("cursor-zoom-out", currentScale <= 1);
+      }
+
+      function resetTransform() {
+        currentScale = 1;
+        translateX = 0;
+        translateY = 0;
+        image.style.transform = "";
+        image.removeAttribute("data-zoom");
+        overlay?.classList.add("cursor-zoom-out");
+      }
+
+      // Keep the zoomed image from being panned past its edges.
+      function clampTranslate() {
+        if (!overlay) return;
+        const maxX = Math.max(
+          0,
+          (image.clientWidth - overlay.clientWidth / currentScale) / 2
+        );
+        const maxY = Math.max(
+          0,
+          (image.clientHeight - overlay.clientHeight / currentScale) / 2
+        );
+        translateX = Math.min(maxX, Math.max(-maxX, translateX));
+        translateY = Math.min(maxY, Math.max(-maxY, translateY));
+      }
+
+      overlay.addEventListener(
+        "touchstart",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            image.setAttribute("data-zoom", "drag");
+            initialDist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            initialScale = currentScale;
+          } else if (t.length === 1) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+              e.preventDefault();
+              if (currentScale > 1) {
+                resetTransform();
+              } else {
+                currentScale = 2;
+                translateX = 0;
+                translateY = 0;
+                applyTransform();
+                image.setAttribute("data-zoom", "in");
+              }
+              lastTapTime = 0;
+              panStartX = t[0].clientX;
+              panStartY = t[0].clientY;
+              panStartTranslateX = translateX;
+              panStartTranslateY = translateY;
+            } else {
+              lastTapTime = now;
+              if (currentScale > 1) {
+                image.setAttribute("data-zoom", "drag");
+                panStartX = t[0].clientX;
+                panStartY = t[0].clientY;
+                panStartTranslateX = translateX;
+                panStartTranslateY = translateY;
+              }
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener(
+        "touchmove",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            e.preventDefault();
+            const dist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            const oldScale = currentScale;
+            currentScale = Math.min(
+              4,
+              Math.max(1, initialScale * (dist / initialDist))
+            );
+
+            // Zoom to the geometric center of the two fingers
+            const midX = (t[0].clientX + t[1].clientX) / 2;
+            const midY = (t[0].clientY + t[1].clientY) / 2;
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (midX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (midY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          } else if (t.length === 1) {
+            if (currentScale > 1) {
+              e.preventDefault();
+              image.setAttribute("data-zoom", "drag");
+              translateX =
+                panStartTranslateX + (t[0].clientX - panStartX) / currentScale;
+              translateY =
+                panStartTranslateY + (t[0].clientY - panStartY) / currentScale;
+              clampTranslate();
+              applyTransform();
+            } else {
+              e.preventDefault();
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener("touchend", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener("touchcancel", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener(
+        "wheel",
+        e => {
+          e.preventDefault();
+          const oldScale = currentScale;
+          const delta = -e.deltaY * 0.001;
+          currentScale = Math.min(4, Math.max(1, currentScale * (1 + delta)));
+
+          if (currentScale <= 1.05) {
+            resetTransform();
+          } else {
+            image.setAttribute("data-zoom", "in");
+            // Zoom to cursor: adjust translate so the point under cursor stays fixed
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (e.clientX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (e.clientY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      let isMouseDown = false;
+      let mouseStartX = 0;
+      let mouseStartY = 0;
+
+      overlay.addEventListener("mousedown", e => {
+        if (e.button !== 0 || currentScale <= 1) return;
+        if (e.target.closest("button")) return;
+        isMouseDown = true;
+        mouseStartX = e.clientX;
+        mouseStartY = e.clientY;
+        panStartTranslateX = translateX;
+        panStartTranslateY = translateY;
+        image.setAttribute("data-zoom", "drag");
+        e.preventDefault();
+      });
+
+      function onMouseMove(e) {
+        if (!isMouseDown || !overlay) return;
+        translateX =
+          panStartTranslateX + (e.clientX - mouseStartX) / currentScale;
+        translateY =
+          panStartTranslateY + (e.clientY - mouseStartY) / currentScale;
+        clampTranslate();
+        applyTransform();
+      }
+
+      function onMouseUp() {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        if (currentScale > 1) {
+          image.setAttribute("data-zoom", "in");
+        } else {
+          image.removeAttribute("data-zoom");
+        }
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      removeDragListeners = () => {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      };
+
+      document.body.appendChild(overlay);
+      document.documentElement.style.overflow = "hidden";
+      document.addEventListener("keydown", onKeyDown);
+      window.__closeLightbox = close;
+
+      requestAnimationFrame(() => overlay?.classList.add("opacity-100"));
+      closeButton.focus();
+    }
+
+    function close() {
+      if (!overlay) return;
+      const el = overlay;
+      overlay = null;
+      el.classList.add("pointer-events-none");
+      window.__closeLightbox = null;
+
+      document.removeEventListener("keydown", onKeyDown);
+      removeDragListeners?.();
+      removeDragListeners = null;
+      document.documentElement.style.overflow = "";
+      lastFocused?.focus();
+      lastFocused = null;
+
+      if (prefersReducedMotion()) {
+        el.remove();
+        return;
+      }
+      const remove = () => el.remove();
+      el.addEventListener("transitionend", remove, { once: true });
+      setTimeout(remove, 250); // fallback in case transitionend never fires
+      el.classList.remove("opacity-100");
+    }
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        close();
+      } else if (e.key === "Tab") {
+        trapFocus(e);
+      }
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(e) {
+      if (!overlay) return;
+      const focusables = overlay.querySelectorAll(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    function triggerFromEvent(e) {
+      const image = e.target.closest("img");
+      if (!image || !article.contains(image) || image.closest("a")) return null;
+      return image;
+    }
+
+    function activate(image) {
+      open(image.currentSrc || image.src, image.alt, image);
+    }
+
+    article.addEventListener("click", e => {
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+
+    article.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+  }
+  initLightbox();
+
+  if (!window.__lightboxSwapBound) {
+    window.__lightboxSwapBound = true;
+    document.addEventListener("astro:before-swap", () =>
+      window.__closeLightbox?.()
+    );
+  }
+
+  document.addEventListener("astro:after-swap", () =>
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  );
+</script>
